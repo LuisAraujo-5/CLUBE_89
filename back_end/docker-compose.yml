@@ -1,0 +1,32 @@
+services:
+  backend-dev:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    container_name: academia_backend_dev
+    ports:
+      - "3333:3333"
+    volumes:
+      - .:/app
+      - /app/node_modules
+      - sqlite_data:/app/prisma
+    environment:
+      - DATABASE_URL=file:./dev.db
+      - PORT=3333
+
+  backend-prod:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: academia_backend_prod
+    ports:
+      - "3333:3333"
+    volumes:
+      - sqlite_data:/app/prisma
+    environment:
+      - DATABASE_URL=file:./dev.db
+      - PORT=3333
+    restart: always
+
+volumes:
+  sqlite_data:

@@ -1,0 +1,116 @@
+import React from 'react';
+import './Header.css';
+import { BookOpen, Award, ShieldCheck, LogOut, User, Crown, Users } from 'lucide-react';
+import logoImg from '../../assets/IMG_0128.PNG';
+
+interface HeaderProps {
+  currentTab: string;
+  setCurrentTab: (tab: string) => void;
+  currentUser: { id: string; name: string; email: string; role: 'ALUNO' | 'ADMIN' | 'SUPERADMIN' } | null;
+  onLogout: () => void;
+  onOpenLogin: () => void;
+}
+
+export const Header: React.FC<HeaderProps> = ({
+  currentTab,
+  setCurrentTab,
+  currentUser,
+  onLogout,
+  onOpenLogin,
+}) => {
+  return (
+    <header className="c89-header">
+      <div className="c89-logo" onClick={() => setCurrentTab('vitrine')} style={{ cursor: 'pointer' }}>
+        <img src={logoImg} alt="CLUBE 89" className="c89-logo-img" />
+        <div className="c89-logo-title">EAD & Infoprodutos</div>
+      </div>
+
+      <nav className="c89-nav">
+        <button
+          className={`c89-nav-btn ${currentTab === 'vitrine' ? 'active' : ''}`}
+          onClick={() => setCurrentTab('vitrine')}
+        >
+          <BookOpen size={18} />
+          Vitrine de Cursos
+        </button>
+
+        {currentUser && (
+          <button
+            className={`c89-nav-btn ${
+              currentUser.role === 'ALUNO'
+                ? currentTab === 'meus-cursos' ? 'active' : ''
+                : currentTab === 'meus-alunos' ? 'active' : ''
+            }`}
+            onClick={() => {
+              if (currentUser.role === 'ALUNO') {
+                setCurrentTab('meus-cursos');
+              } else {
+                setCurrentTab('meus-alunos');
+              }
+            }}
+          >
+            {currentUser.role === 'ALUNO' ? (
+              <>
+                <Award size={18} />
+                Meus Cursos
+              </>
+            ) : (
+              <>
+                <Users size={18} color="#00F5D4" />
+                Meus Alunos
+              </>
+            )}
+          </button>
+        )}
+
+        {currentUser?.role === 'ADMIN' && (
+          <button
+            className={`c89-nav-btn ${currentTab === 'admin' ? 'active' : ''}`}
+            onClick={() => setCurrentTab('admin')}
+          >
+            <ShieldCheck size={18} />
+            Painel do Personal
+          </button>
+        )}
+
+        {currentUser?.role === 'SUPERADMIN' && (
+          <button
+            className={`c89-nav-btn ${currentTab === 'superadmin' ? 'active' : ''}`}
+            onClick={() => setCurrentTab('superadmin')}
+            style={{ color: '#0ABAB5' }}
+          >
+            <Crown size={18} />
+            Painel do Proprietário
+          </button>
+        )}
+      </nav>
+
+      <div className="c89-user-menu">
+        {currentUser ? (
+          <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+            <span className={`c89-role-badge ${currentUser.role.toLowerCase()}`}>
+              {currentUser.role === 'SUPERADMIN'
+                ? 'PROPRIETÁRIO'
+                : currentUser.role === 'ADMIN'
+                ? 'PERSONAL TRAINER'
+                : 'ALUNO'}
+            </span>
+            <span style={{ fontWeight: 600, fontSize: '0.9rem' }}>{currentUser.name}</span>
+            <button
+              className="c89-nav-btn"
+              onClick={onLogout}
+              title="Sair da Conta"
+              style={{ padding: '0.4rem 0.6rem' }}
+            >
+              <LogOut size={16} />
+            </button>
+          </div>
+        ) : (
+          <button className="c89-login-btn" onClick={onOpenLogin}>
+            <User size={16} style={{ display: 'inline', marginRight: '6px' }} /> Entrar
+          </button>
+        )}
+      </div>
+    </header>
+  );
+};

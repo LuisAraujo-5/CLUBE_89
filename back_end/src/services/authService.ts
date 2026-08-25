@@ -1,0 +1,158 @@
+import { prisma } from '../lib/prisma';
+import crypto from 'crypto';
+
+async function updateActivityAndLog(userId: string, deviceInfo?: string, ipAddress?: string) {
+  await prisma.accessLog.create({
+    data: {
+      userId,
+      ipAddress: ipAddress || '127.0.0.1',
+      userAgent: deviceInfo || 'Navegador Web',
+    },
+  });
+
+  const existingActivity = await prisma.userActivity.findUnique({
+    where: { userId },
+  });
+
+  const now = new Date();
+
+  if (!existingActivity) {
+    return prisma.userActivity.create({
+      data: {
+        userId,
+        lastLoginAt: now,
+        currentStreak: 1,
+        longestStreak: 1,
+        totalLogins: 1,
+      },
+    });
+  }
+
+  const lastLogin = new Date(existingActivity.lastLoginAt);
+  const diffTime = Math.abs(now.getTime() - lastLogin.getTime());
+  const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+
+  let newStreak = existingActivity.currentStreak;
+
+  if (diffDays === 1) {
+    newStreak += 1;
+  } else if (diffDays > 1) {
+    newStreak = 1;
+  }
+
+  const newLongest = Math.max(newStreak, existingActivity.longestStreak);
+
+  return prisma.userActivity.update({
+    where: { userId },
+    data: {
+      lastLoginAt: now,
+      currentStreak: newStreak,
+      longestStreak: newLongest,
+      totalLogins: { increment: 1 },
+    },
+  });
+}
+
+export async function loginUser(email: string, password: string, deviceInfo?: string, ipAddress?: string) {
+  if (!email || !password) {
+    throw new Error('E-mail e senha são obrigatórios');
+  }
+
+  const user = await prisma.user.findUnique({ where: { email } });
+  if (!user || user.password !== password) {
+    throw new Error('Credenciais inválidas');
+  }
+
+  // REGRA ANTI-COMPARTILHAMENTO (#19): Invalida sessões ativas anteriores
+  await prisma.session.updateMany({
+    where: { userId: user.id, isActive: true },
+    data: { isActive: false },
+  });
+
+  const token = crypto.randomBytes(32).toString('hex');
+  await prisma.session.create({
+    data: {
+      userId: user.id,
+      token,
+      isActive: true,
+      deviceInfo: deviceInfo || 'Desconhecido',
+    },
+  });
+
+  const activity = await updateActivityAndLog(user.id, deviceInfo, ipAddress);
+
+  return {
+    token,
+    user: {
+      id: user.id,
+      name: user.name,
+      email: user.email,
+      role: user.role,
+      activity: {
+        currentStreak: activity.currentStreak,
+        longestStreak: activity.longestStreak,
+        totalLogins: activity.totalLogins,
+      },
+    },
+  };
+}
+
+export async function registerUser(name: string, email: string, password: string, deviceInfo?: string) {
+  if (!name || !email || !password) {
+    throw new Error('Preencha todos os campos obrigatórios');
+  }
+
+  const existingUser = await prisma.user.findUnique({ where: { email } });
+  if (existingUser) {
+    throw new Error('E-mail já cadastrado');
+  }
+
+  const user = await prisma.user.create({
+    data: {
+      name,
+      email,
+      password,
+      role: 'ALUNO',
+    },
+  });
+
+  const token = crypto.randomBytes(32).toString('hex');
+  await prisma.session.create({
+    data: {
+      userId: user.id,
+      token,
+      isActive: true,
+      deviceInfo: deviceInfo || 'Desconhecido',
+    },
+  });
+
+  return {
+    token,
+    user: {
+      id: user.id,
+      name: user.name,
+      email: user.email,
+      role: user.role,
+    },
+  };
+}
+
+export async function getUserProfileByToken(token: string) {
+  const session = await prisma.session.findUnique({
+    where: { token },
+    include: { user: true },
+  });
+
+  if (!session || !session.isActive) {
+    throw new Error('Sessão inválida ou expirada por novo login em outro dispositivo');
+  }
+
+  return {
+    user: {
+      id: session.user.id,
+      name: session.user.name,
+      email: session.user.email,
+      role: session.user.role,
+    },
+  };
+}

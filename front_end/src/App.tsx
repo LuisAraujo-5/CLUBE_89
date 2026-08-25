@@ -1,0 +1,237 @@
+import { useEffect, useState } from 'react';
+import { api } from './services/api';
+import { Header } from './components/Header/Header';
+import { CheckoutModal } from './components/CheckoutModal/CheckoutModal';
+import logoImg from './assets/IMG_0128.PNG';
+
+import { VitrinePage } from './pages/VitrinePage/VitrinePage';
+import { MyCoursesPage } from './pages/MyCoursesPage/MyCoursesPage';
+import { ClassroomPage } from './pages/ClassroomPage/ClassroomPage';
+import { MyStudentsPage } from './pages/MyStudentsPage/MyStudentsPage';
+import { AdminPanel } from './components/AdminPanel/AdminPanel';
+import { SuperAdminPage } from './pages/SuperAdminPage/SuperAdminPage';
+
+export function App() {
+  const [currentTab, setCurrentTab] = useState('vitrine'); // vitrine, meus-cursos, player, admin, superadmin
+  const [currentUser, setCurrentUser] = useState<{ id: string; name: string; email: string; role: 'ALUNO' | 'ADMIN' | 'SUPERADMIN' } | null>(null);
+
+  // States
+  const [courses, setCourses] = useState<any[]>([]);
+  const [myCourses, setMyCourses] = useState<any[]>([]);
+  const [selectedCourseForBuy, setSelectedCourseForBuy] = useState<any>(null);
+  const [activeCourseDetails, setActiveCourseDetails] = useState<any>(null);
+  const [activeLesson, setActiveLesson] = useState<any>(null);
+
+  // Auth Modal
+  const [loginModalOpen, setLoginModalOpen] = useState(false);
+  const [loginEmail, setLoginEmail] = useState('superadmin@clube89.com');
+  const [loginPassword, setLoginPassword] = useState('password123');
+
+  const loadVitrine = async () => {
+    try {
+      const data = await api.getCourses(currentUser?.id);
+      setCourses(data);
+    } catch (err) {
+      console.error('Error loading vitrine:', err);
+    }
+  };
+
+  const loadMyCourses = async () => {
+    if (!currentUser) return;
+    try {
+      const data = await api.getMyCourses(currentUser.id);
+      setMyCourses(data);
+    } catch (err) {
+      console.error('Error loading my courses:', err);
+    }
+  };
+
+  useEffect(() => {
+    loadVitrine();
+    if (currentUser) {
+      loadMyCourses();
+    }
+  }, [currentUser]);
+
+  const handleLogin = async (e: React.FormEvent) => {
+    e.preventDefault();
+    try {
+      const data = await api.login(loginEmail, loginPassword);
+      setCurrentUser(data.user);
+      localStorage.setItem('c89_token', data.token);
+      setLoginModalOpen(false);
+
+      if (data.user.role === 'SUPERADMIN') {
+        setCurrentTab('superadmin');
+      } else if (data.user.role === 'ADMIN') {
+        setCurrentTab('admin');
+      }
+    } catch (err: any) {
+      alert(err.message || 'Erro ao realizar login');
+    }
+  };
+
+  const handleOpenPlayer = async (courseId: string) => {
+    try {
+      const data = await api.getCourseDetails(courseId, currentUser?.id);
+      if (!data.hasAccess) {
+        return alert('Você ainda não possui acesso a este curso. Adquira-o na Vitrine.');
+      }
+
+      setActiveCourseDetails(data);
+      const firstLesson = data.modules?.[0]?.lessons?.[0];
+      if (firstLesson) {
+        setActiveLesson(firstLesson);
+      }
+      setCurrentTab('player');
+    } catch (err) {
+      alert('Erro ao carregar aulas do curso');
+    }
+  };
+
+  const handleToggleLessonProgress = async (lessonId: string) => {
+    if (!currentUser) return alert('Faça login para salvar seu progresso');
+    try {
+      await api.toggleProgress(currentUser.id, lessonId);
+      handleOpenPlayer(activeCourseDetails.id);
+      loadMyCourses();
+    } catch (err) {
+      console.error('Error toggling progress:', err);
+    }
+  };
+
+  return (
+    <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
+      <Header
+        currentTab={currentTab}
+        setCurrentTab={setCurrentTab}
+        currentUser={currentUser}
+        onLogout={() => {
+          setCurrentUser(null);
+          setCurrentTab('vitrine');
+        }}
+        onOpenLogin={() => setLoginModalOpen(true)}
+      />
+
+      <main style={{ flex: 1, padding: '2rem', maxWidth: '1280px', width: '100%', margin: '0 auto' }}>
+        {currentTab === 'vitrine' && (
+          <VitrinePage
+            courses={courses}
+            currentUser={currentUser}
+            onOpenLogin={() => setLoginModalOpen(true)}
+            onOpenPlayer={(id) => handleOpenPlayer(id)}
+            onBuyCourse={(course) => {
+              if (!currentUser) return setLoginModalOpen(true);
+              setSelectedCourseForBuy(course);
+            }}
+          />
+        )}
+
+        {currentTab === 'meus-cursos' && (
+          <MyCoursesPage
+            myCourses={myCourses}
+            onOpenPlayer={(id) => handleOpenPlayer(id)}
+            onGoToVitrine={() => setCurrentTab('vitrine')}
+          />
+        )}
+
+        {currentTab === 'meus-alunos' && (currentUser?.role === 'ADMIN' || currentUser?.role === 'SUPERADMIN') && (
+          <MyStudentsPage />
+        )}
+
+        {currentTab === 'player' && activeCourseDetails && (
+          <ClassroomPage
+            courseDetails={activeCourseDetails}
+            activeLesson={activeLesson}
+            onBackToMyCourses={() => setCurrentTab('meus-cursos')}
+            onSelectLesson={(lesson) => setActiveLesson(lesson)}
+            onToggleLessonProgress={(lessonId) => handleToggleLessonProgress(lessonId)}
+          />
+        )}
+
+        {currentTab === 'admin' && (currentUser?.role === 'ADMIN' || currentUser?.role === 'SUPERADMIN') && <AdminPanel />}
+
+        {currentTab === 'superadmin' && currentUser?.role === 'SUPERADMIN' && <SuperAdminPage />}
+      </main>
+
+      {selectedCourseForBuy && currentUser && (
+        <CheckoutModal
+          course={selectedCourseForBuy}
+          userId={currentUser.id}
+          onClose={() => setSelectedCourseForBuy(null)}
+          onSuccess={() => {
+            setSelectedCourseForBuy(null);
+            loadVitrine();
+            loadMyCourses();
+            setCurrentTab('meus-cursos');
+          }}
+        />
+      )}
+
+      {loginModalOpen && (
+        <div className="c89-modal-overlay">
+          <div className="c89-modal-card" style={{ maxWidth: '400px', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+            <img src={logoImg} alt="CLUBE 89" style={{ height: '54px', width: 'auto', marginBottom: '0.75rem', borderRadius: '8px' }} />
+            <h2 style={{ fontSize: '1.25rem', fontWeight: 800, textAlign: 'center' }}>Acessar CLUBE 89</h2>
+            <p style={{ fontSize: '0.85rem', color: '#94A3B8', textAlign: 'center' }}>
+              Escolha uma conta para testar ou insira suas credenciais:
+            </p>
+
+            <div style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap' }}>
+              <button
+                style={{ flex: 1, padding: '0.5rem', fontSize: '0.725rem', borderRadius: '6px', border: '1px solid rgba(255,255,255,0.1)', background: 'rgba(255,255,255,0.05)', color: 'white', cursor: 'pointer' }}
+                onClick={() => {
+                  setLoginEmail('aluno@clube89.com');
+                  setLoginPassword('password123');
+                }}
+              >
+                Conta Aluno
+              </button>
+              <button
+                style={{ flex: 1, padding: '0.5rem', fontSize: '0.725rem', borderRadius: '6px', border: '1px solid rgba(255,255,255,0.1)', background: 'rgba(255,255,255,0.05)', color: 'white', cursor: 'pointer' }}
+                onClick={() => {
+                  setLoginEmail('admin@clube89.com');
+                  setLoginPassword('password123');
+                }}
+              >
+                Personal Trainer
+              </button>
+              <button
+                style={{ flex: 1, padding: '0.5rem', fontSize: '0.725rem', borderRadius: '6px', border: '1px solid rgba(10,186,181,0.4)', background: 'rgba(10,186,181,0.15)', color: '#0ABAB5', fontWeight: 700, cursor: 'pointer' }}
+                onClick={() => {
+                  setLoginEmail('superadmin@clube89.com');
+                  setLoginPassword('password123');
+                }}
+              >
+                Proprietário
+              </button>
+            </div>
+
+            <form onSubmit={handleLogin} style={{ display: 'flex', flexDirection: 'column', gap: '1rem', marginTop: '0.5rem' }}>
+              <div className="c89-form-group" style={{ marginBottom: 0 }}>
+                <label>E-mail</label>
+                <input type="email" value={loginEmail} onChange={(e) => setLoginEmail(e.target.value)} required />
+              </div>
+              <div className="c89-form-group" style={{ marginBottom: 0 }}>
+                <label>Senha</label>
+                <input type="password" value={loginPassword} onChange={(e) => setLoginPassword(e.target.value)} required />
+              </div>
+              <button className="c89-btn-submit" type="submit" style={{ marginTop: '0.5rem' }}>
+                Entrar
+              </button>
+            </form>
+
+            <button
+              onClick={() => setLoginModalOpen(false)}
+              style={{ background: 'none', border: 'none', color: '#94A3B8', fontSize: '0.8rem', cursor: 'pointer', marginTop: '0.5rem' }}
+            >
+              Cancelar
+            </button>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+export default App;

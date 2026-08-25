@@ -1,0 +1,17 @@
+.c89-classroom-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.c89-classroom-layout {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 1.5rem;
+}
+
+@media (max-width: 900px) {
+  .c89-classroom-layout {
+    grid-template-columns: 1fr;
+  }
+}

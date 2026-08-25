@@ -1,0 +1,185 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ALUNO
+  ADMIN
+  SUPERADMIN
+}
+
+enum AccessType {
+  PURCHASE
+  COURTESY
+}
+
+enum PaymentStatus {
+  PENDING
+  APPROVED
+  CANCELLED
+  REFUNDED
+}
+
+model User {
+  id                    String                 @id @default(uuid())
+  name                  String
+  email                 String                 @unique
+  password              String
+  role                  Role                   @default(ALUNO)
+  createdAt             DateTime               @default(now())
+  updatedAt             DateTime               @updatedAt
+  sessions              Session[]
+  purchases             Purchase[]
+  courseAccesses        CourseAccess[]
+  progresses            Progress[]
+  userActivity          UserActivity?
+  accessLogs            AccessLog[]
+  teacherAttendanceLogs TeacherAttendanceLog[]
+
+  @@map("users")
+}
+
+model Session {
+  id         String   @id @default(uuid())
+  userId     String
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  token      String   @unique
+  isActive   Boolean  @default(true)
+  deviceInfo String?
+  createdAt  DateTime @default(now())
+
+  @@map("sessions")
+}
+
+model Course {
+  id             String         @id @default(uuid())
+  title          String
+  description    String
+  price          Float
+  coverUrl       String
+  isFree         Boolean        @default(false)
+  order          Int            @default(0)
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+  modules        Module[]
+  courseAccesses CourseAccess[]
+  purchases      Purchase[]
+
+  @@map("courses")
+}
+
+model Module {
+  id        String   @id @default(uuid())
+  courseId  String
+  course    Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  title     String
+  order     Int      @default(0)
+  lessons   Lesson[]
+
+  @@map("modules")
+}
+
+model Lesson {
+  id             String     @id @default(uuid())
+  moduleId       String
+  module         Module     @relation(fields: [moduleId], references: [id], onDelete: Cascade)
+  title          String
+  youtubeUrl     String
+  youtubeVideoId String
+  duration       String?
+  order          Int        @default(0)
+  progresses     Progress[]
+
+  @@map("lessons")
+}
+
+model CourseAccess {
+  id         String     @id @default(uuid())
+  userId     String
+  user       User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  courseId   String
+  course     Course     @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  accessType AccessType @default(PURCHASE)
+  grantedAt  DateTime   @default(now())
+
+  @@unique([userId, courseId])
+  @@map("course_accesses")
+}
+
+model Purchase {
+  id                 String        @id @default(uuid())
+  userId             String
+  user               User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  courseId           String
+  course             Course        @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  amount             Float
+  paymentMethod      String        // PIX or CREDIT_CARD
+  status             PaymentStatus @default(PENDING)
+  stoneTransactionId String?       @unique
+  createdAt          DateTime      @default(now())
+
+  @@map("purchases")
+}
+
+model Progress {
+  id        String   @id @default(uuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lessonId  String
+  lesson    Lesson   @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  completed Boolean  @default(true)
+  updatedAt DateTime @updatedAt
+
+  @@unique([userId, lessonId])
+  @@map("progresses")
+}
+
+model UserActivity {
+  id             String   @id @default(uuid())
+  userId         String   @unique
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lastLoginAt    DateTime @default(now())
+  currentStreak  Int      @default(1)
+  longestStreak  Int      @default(1)
+  totalLogins    Int      @default(1)
+  lessonsWatched Int      @default(0)
+  updatedAt      DateTime @updatedAt
+
+  @@map("user_activities")
+}
+
+model AccessLog {
+  id        String   @id @default(uuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  ipAddress String?
+  userAgent String?
+  createdAt DateTime @default(now())
+
+  @@index([userId, createdAt])
+  @@map("access_logs")
+}
+
+enum AttendanceStatus {
+  PRESENT
+  ABSENT
+}
+
+model TeacherAttendanceLog {
+  id          String           @id @default(uuid())
+  userId      String
+  user        User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  status      AttendanceStatus @default(PRESENT)
+  createdById String?
+  date        DateTime         @default(now())
+
+  @@index([userId, date])
+  @@map("teacher_attendance_logs")
+}
+
+

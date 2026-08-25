@@ -1,0 +1,62 @@
+.c89-admin-container {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.c89-admin-card {
+  background: rgba(21, 29, 46, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  padding: 1.5rem;
+  backdrop-filter: blur(12px);
+}
+
+.c89-admin-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1.5rem;
+}
+
+.c89-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-bottom: 1rem;
+}
+
+.c89-form-group label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #94A3B8;
+  text-transform: uppercase;
+}
+
+.c89-form-group input,
+.c89-form-group textarea,
+.c89-form-group select {
+  padding: 0.65rem 0.875rem;
+  background: rgba(14, 20, 33, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  color: white;
+  font-size: 0.9rem;
+  outline: none;
+}
+
+.c89-form-group input:focus,
+.c89-form-group textarea:focus,
+.c89-form-group select:focus {
+  border-color: #6366F1;
+}
+
+.c89-btn-submit {
+  background: linear-gradient(135deg, #6366F1, #4F46E5);
+  color: white;
+  border: none;
+  padding: 0.75rem 1.25rem;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+  width: 100%;
+}
