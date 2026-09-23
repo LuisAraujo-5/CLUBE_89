@@ -86,7 +86,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
         </div>
 
         <h2 style={{ fontSize: '1.3rem', fontWeight: 800 }}>{course.title}</h2>
-        <div style={{ fontSize: '1.5rem', fontWeight: 800, color: '#00F5D4' }}>
+        <div style={{ fontSize: '1.5rem', fontWeight: 800, color: '#38BDF8' }}>
           R$ {course.price.toFixed(2).replace('.', ',')}
         </div>
 

@@ -45,8 +45,8 @@
 }
 
 .c89-badge-free {
-  background: rgba(0, 245, 212, 0.15);
-  color: #00F5D4;
+  background: rgba(56, 189, 248, 0.15);
+  color: #38BDF8;
   font-weight: 700;
   font-size: 0.75rem;
   padding: 0.25rem 0.6rem;
@@ -81,7 +81,7 @@
 .c89-course-price {
   font-size: 1.25rem;
   font-weight: 800;
-  color: #00F5D4;
+  color: #38BDF8;
 }
 
 .c89-btn-access {

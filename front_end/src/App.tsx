@@ -197,7 +197,7 @@ export function App() {
                 Personal Trainer
               </button>
               <button
-                style={{ flex: 1, padding: '0.5rem', fontSize: '0.725rem', borderRadius: '6px', border: '1px solid rgba(10,186,181,0.4)', background: 'rgba(10,186,181,0.15)', color: '#0ABAB5', fontWeight: 700, cursor: 'pointer' }}
+                style={{ flex: 1, padding: '0.5rem', fontSize: '0.725rem', borderRadius: '6px', border: '1px solid rgba(99,102,241,0.4)', background: 'rgba(99,102,241,0.15)', color: '#6366F1', fontWeight: 700, cursor: 'pointer' }}
                 onClick={() => {
                   setLoginEmail('superadmin@clube89.com');
                   setLoginPassword('password123');

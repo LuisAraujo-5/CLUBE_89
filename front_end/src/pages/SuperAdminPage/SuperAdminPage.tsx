@@ -166,8 +166,8 @@ export const SuperAdminPage: React.FC = () => {
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
         <div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px' }}>
-            <ShieldAlert color="#0ABAB5" size={18} />
-            <span style={{ fontSize: '0.8rem', fontWeight: 700, color: '#0ABAB5', textTransform: 'uppercase' }}>
+            <ShieldAlert color="#6366F1" size={18} />
+            <span style={{ fontSize: '0.8rem', fontWeight: 700, color: '#6366F1', textTransform: 'uppercase' }}>
               Painel do Proprietário & Gestão Executiva
             </span>
           </div>
@@ -251,7 +251,7 @@ export const SuperAdminPage: React.FC = () => {
                     <div style={{ fontSize: '0.775rem', color: '#94A3B8' }}>{u.email}</div>
                   </td>
                   <td>{new Date(u.createdAt).toLocaleDateString('pt-BR')}</td>
-                  <td><strong style={{ color: '#00F5D4' }}>{u.coursesOwned}</strong> curso(s)</td>
+                  <td><strong style={{ color: '#38BDF8' }}>{u.coursesOwned}</strong> curso(s)</td>
                   <td>{u.activeSessions} dispositivo(s)</td>
                   <td>
                     <select
@@ -316,7 +316,7 @@ export const SuperAdminPage: React.FC = () => {
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1rem', marginBottom: '1.5rem' }}>
             <div style={{ background: 'rgba(255,255,255,0.03)', padding: '1rem', borderRadius: '12px' }}>
               <div style={{ fontSize: '0.8rem', color: '#94A3B8' }}>Receita Aprovada</div>
-              <div style={{ fontSize: '1.6rem', fontWeight: 800, color: '#00F5D4' }}>R$ {paymentsData.totalRevenue.toFixed(2)}</div>
+              <div style={{ fontSize: '1.6rem', fontWeight: 800, color: '#38BDF8' }}>R$ {paymentsData.totalRevenue.toFixed(2)}</div>
             </div>
             <div style={{ background: 'rgba(255,255,255,0.03)', padding: '1rem', borderRadius: '12px' }}>
               <div style={{ fontSize: '0.8rem', color: '#94A3B8' }}>Transações Totais</div>
@@ -353,7 +353,7 @@ export const SuperAdminPage: React.FC = () => {
                   </td>
                   <td>{p.course?.title}</td>
                   <td>
-                    <strong style={{ color: '#00F5D4' }}>R$ {p.amount.toFixed(2)}</strong> ({p.paymentMethod})
+                    <strong style={{ color: '#38BDF8' }}>R$ {p.amount.toFixed(2)}</strong> ({p.paymentMethod})
                   </td>
                   <td>
                     <span className={`badge ${p.status === 'APPROVED' ? 'badge-active' : 'badge-pending'}`}>
@@ -408,7 +408,7 @@ export const SuperAdminPage: React.FC = () => {
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1rem' }}>
                   <div>
                     <h4 style={{ fontSize: '1.1rem', fontWeight: 800 }}>{course.title}</h4>
-                    <span style={{ fontSize: '0.8rem', color: '#00F5D4' }}>
+                    <span style={{ fontSize: '0.8rem', color: '#38BDF8' }}>
                       {course.isFree ? 'Gratuito' : `R$ ${course.price.toFixed(2)}`}
                     </span>
                   </div>
@@ -523,7 +523,7 @@ export const SuperAdminPage: React.FC = () => {
                       </span>
                     </td>
                     <td>
-                      <strong>{s.coursesEnrolled}</strong> curso(s) / <strong style={{ color: '#00F5D4' }}>{s.lessonsCompleted}</strong> aula(s)
+                      <strong>{s.coursesEnrolled}</strong> curso(s) / <strong style={{ color: '#38BDF8' }}>{s.lessonsCompleted}</strong> aula(s)
                     </td>
                     <td>
                       <span className={`badge ${s.status === 'ABANDONED' ? 'badge-pending' : 'badge-active'}`}>

@@ -74,8 +74,8 @@ export const MyStudentsPage: React.FC = () => {
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '1rem' }}>
         <div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px' }}>
-            <Users color="#00F5D4" size={20} />
-            <span style={{ fontSize: '0.8rem', fontWeight: 700, color: '#00F5D4', textTransform: 'uppercase' }}>
+            <Users color="#38BDF8" size={20} />
+            <span style={{ fontSize: '0.8rem', fontWeight: 700, color: '#38BDF8', textTransform: 'uppercase' }}>
               Painel de Gestão dos Alunos
             </span>
           </div>
@@ -149,7 +149,7 @@ export const MyStudentsPage: React.FC = () => {
                       <div style={{ fontSize: '0.775rem', color: '#94A3B8' }}>{s.email}</div>
                     </td>
                     <td>{new Date(s.createdAt).toLocaleDateString('pt-BR')}</td>
-                    <td><strong style={{ color: '#00F5D4' }}>{s.coursesOwned}</strong> curso(s)</td>
+                    <td><strong style={{ color: '#38BDF8' }}>{s.coursesOwned}</strong> curso(s)</td>
                     <td>{s.activeSessions} dispositivo(s)</td>
                     <td>
                       <div style={{ display: 'flex', gap: '0.4rem', alignItems: 'center' }}>
@@ -254,7 +254,7 @@ export const MyStudentsPage: React.FC = () => {
                       </span>
                     </td>
                     <td>
-                      <strong>{s.coursesEnrolled}</strong> curso(s) / <strong style={{ color: '#00F5D4' }}>{s.lessonsCompleted}</strong> aula(s)
+                      <strong>{s.coursesEnrolled}</strong> curso(s) / <strong style={{ color: '#38BDF8' }}>{s.lessonsCompleted}</strong> aula(s)
                     </td>
                     <td>
                       <span className={`badge ${s.status === 'ABANDONED' ? 'badge-pending' : 'badge-active'}`}>
