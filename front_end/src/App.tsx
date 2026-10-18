@@ -13,6 +13,16 @@ import { SuperAdminPage } from './pages/SuperAdminPage/SuperAdminPage';
 import { ChangePasswordModal, ResetPasswordModal } from './components/PasswordModals/PasswordModals';
 import { LegalPage } from './pages/LegalPage/LegalPage';
 
+const footerLinkStyle: React.CSSProperties = {
+  background: 'none',
+  border: 'none',
+  padding: 0,
+  color: 'inherit',
+  font: 'inherit',
+  textDecoration: 'underline',
+  cursor: 'pointer',
+};
+
 export function App() {
   const [currentTab, setCurrentTab] = useState('vitrine'); // vitrine, meus-cursos, player, admin, superadmin
   const [currentUser, setCurrentUser] = useState<{ id: string; name: string; email: string; role: 'ALUNO' | 'ADMIN' | 'SUPERADMIN' } | null>(null);
@@ -200,8 +210,8 @@ export function App() {
 
       <footer style={{ padding: '1.5rem 2rem', textAlign: 'center', fontSize: '0.8rem', color: '#94A3B8', borderTop: '1px solid rgba(255,255,255,0.06)' }}>
         CLUBE 89 · Porteirão, GO ·{' '}
-        <button className="c89-link-btn" onClick={() => { setCurrentTab('termos'); window.scrollTo(0, 0); }}>Termos de Uso</button> ·{' '}
-        <button className="c89-link-btn" onClick={() => { setCurrentTab('privacidade'); window.scrollTo(0, 0); }}>Política de Privacidade</button>
+        <button style={footerLinkStyle} onClick={() => { setCurrentTab('termos'); window.scrollTo(0, 0); }}>Termos de Uso</button> ·{' '}
+        <button style={footerLinkStyle} onClick={() => { setCurrentTab('privacidade'); window.scrollTo(0, 0); }}>Política de Privacidade</button>
       </footer>
 
       {selectedCourseForBuy && currentUser && (
