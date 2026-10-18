@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import './SuperAdminPage.css';
 import { api } from '../../services/api';
-import { Users, CreditCard, BookOpen, ShieldAlert, Trash2, CheckCircle2, XCircle, RefreshCw, Activity, Flame, UserX, UserPlus } from 'lucide-react';
+import { Users, CreditCard, BookOpen, ShieldAlert, Trash2, CheckCircle2, XCircle, RefreshCw, Activity, Flame, UserPlus } from 'lucide-react';
 
 export const SuperAdminPage: React.FC = () => {
   const [subTab, setSubTab] = useState<'users' | 'payments' | 'courses' | 'engagement'>('users');

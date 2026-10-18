@@ -1,9 +1,19 @@
 import { prisma } from '../lib/prisma';
 import crypto from 'crypto';
+import { buildPixCode } from '../lib/pix';
 
 export async function processCheckoutInitiation(userId: string, courseId: string, paymentMethod?: string) {
   if (!userId || !courseId) {
     throw new Error('userId e courseId são obrigatórios');
+  }
+
+  if (paymentMethod && paymentMethod !== 'PIX') {
+    throw new Error('No momento aceitamos apenas pagamento via PIX');
+  }
+
+  const pixKey = process.env.PIX_KEY;
+  if (!pixKey) {
+    throw new Error('Pagamento via PIX ainda não configurado. Fale com a academia.');
   }
 
   // REGRA DE SEGURANÇA (#18): Valor oficial buscado do banco de dados
@@ -11,21 +21,38 @@ export async function processCheckoutInitiation(userId: string, courseId: string
   if (!course) {
     throw new Error('Curso não encontrado');
   }
+  if (course.isFree || course.price <= 0) {
+    throw new Error('Este curso é gratuito');
+  }
 
-  const stoneTransactionId = `stone_tx_${crypto.randomBytes(8).toString('hex')}`;
+  const existingAccess = await prisma.courseAccess.findUnique({
+    where: { userId_courseId: { userId, courseId } },
+  });
+  if (existingAccess) {
+    throw new Error('Você já possui acesso a este curso');
+  }
+
+  // Referência curta que vai no PIX e identifica o pagamento no extrato
+  const stoneTransactionId = `C89${crypto.randomBytes(6).toString('hex').toUpperCase()}`;
 
   const purchase = await prisma.purchase.create({
     data: {
       userId,
       courseId: course.id,
       amount: course.price,
-      paymentMethod: paymentMethod || 'PIX',
+      paymentMethod: 'PIX',
       status: 'PENDING',
       stoneTransactionId,
     },
   });
 
-  const pixCode = `00020126580014BR.GOV.BCB.PIX0136clube89-${stoneTransactionId}5204000053039865405${course.price.toFixed(2)}5802BR5915CLUBE 89 EAD6009SAO PAULO62070503***63041D2B`;
+  const pixCode = buildPixCode({
+    key: pixKey,
+    merchantName: process.env.PIX_MERCHANT_NAME || 'CLUBE 89',
+    merchantCity: process.env.PIX_MERCHANT_CITY || 'PORTEIRAO',
+    amount: course.price,
+    txid: stoneTransactionId,
+  });
 
   return {
     purchaseId: purchase.id,
@@ -34,7 +61,7 @@ export async function processCheckoutInitiation(userId: string, courseId: string
     paymentMethod: purchase.paymentMethod,
     status: purchase.status,
     pixCode,
-    message: 'Checkout gerado com sucesso via Stone API',
+    message: 'PIX gerado. O curso é liberado assim que o pagamento for confirmado.',
   };
 }
 

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import './CheckoutModal.css';
-import { X, ShieldCheck, QrCode, CreditCard, CheckCircle2 } from 'lucide-react';
+import { X, ShieldCheck, QrCode, Copy, Clock } from 'lucide-react';
+import { api } from '../../services/api';
 
 interface CheckoutModalProps {
   course: {
@@ -8,19 +9,17 @@ interface CheckoutModalProps {
     title: string;
     price: number;
   } | null;
-  userId: string;
   onClose: () => void;
   onSuccess: () => void;
 }
 
 export const CheckoutModal: React.FC<CheckoutModalProps> = ({
   course,
-  userId,
   onClose,
   onSuccess,
 }) => {
-  const [method, setMethod] = useState<'PIX' | 'CREDIT_CARD'>('PIX');
   const [loading, setLoading] = useState(false);
+  const [copied, setCopied] = useState(false);
   const [checkoutResult, setCheckoutResult] = useState<any>(null);
 
   if (!course) return null;
@@ -28,38 +27,22 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
   const handleProcessCheckout = async () => {
     setLoading(true);
     try {
-      // 1. Gera checkout via Stone no backend
-      const res = await fetch('http://localhost:3333/api/checkout/pay', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          userId,
-          courseId: course.id,
-          paymentMethod: method,
-        }),
-      });
-
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error);
-
+      // Gera o PIX no backend. O curso só é liberado quando o pagamento é confirmado.
+      const data = await api.processCheckout(course.id, 'PIX');
       setCheckoutResult(data);
-
-      // Simula confirmação imediata via Webhook oficial Stone (para testes de dev)
-      setTimeout(async () => {
-        await fetch('http://localhost:3333/api/webhooks/stone', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            stoneTransactionId: data.stoneTransactionId,
-            event: 'transaction.paid',
-            status: 'PAID',
-          }),
-        });
-      }, 1500);
     } catch (err: any) {
-      alert(err.message || 'Erro ao processar pagamento Stone');
+      alert(err.message || 'Erro ao gerar o PIX');
     } finally {
       setLoading(false);
+    }
+  };
+
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(checkoutResult.pixCode);
+      setCopied(true);
+    } catch {
+      alert('Não foi possível copiar. Selecione o código e copie manualmente.');
     }
   };
 
@@ -82,7 +65,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
         </button>
 
         <div className="c89-stone-badge">
-          <ShieldCheck size={14} /> AdquirenteStone Checkout
+          <ShieldCheck size={14} /> Pagamento via PIX
         </div>
 
         <h2 style={{ fontSize: '1.3rem', fontWeight: 800 }}>{course.title}</h2>
@@ -92,46 +75,22 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
 
         {!checkoutResult ? (
           <>
-            <div style={{ display: 'flex', gap: '1rem', marginTop: '0.5rem' }}>
-              <button
-                style={{
-                  flex: 1,
-                  padding: '0.75rem',
-                  borderRadius: '10px',
-                  border: method === 'PIX' ? '2px solid #6366F1' : '1px solid rgba(255,255,255,0.1)',
-                  background: method === 'PIX' ? 'rgba(99,102,241,0.15)' : 'rgba(255,255,255,0.03)',
-                  color: 'white',
-                  fontWeight: 700,
-                  cursor: 'pointer',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  gap: '6px',
-                }}
-                onClick={() => setMethod('PIX')}
-              >
-                <QrCode size={18} /> PIX (Instantâneo)
-              </button>
-
-              <button
-                style={{
-                  flex: 1,
-                  padding: '0.75rem',
-                  borderRadius: '10px',
-                  border: method === 'CREDIT_CARD' ? '2px solid #6366F1' : '1px solid rgba(255,255,255,0.1)',
-                  background: method === 'CREDIT_CARD' ? 'rgba(99,102,241,0.15)' : 'rgba(255,255,255,0.03)',
-                  color: 'white',
-                  fontWeight: 700,
-                  cursor: 'pointer',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  gap: '6px',
-                }}
-                onClick={() => setMethod('CREDIT_CARD')}
-              >
-                <CreditCard size={18} /> Cartão de Crédito
-              </button>
+            <div
+              style={{
+                padding: '0.75rem',
+                borderRadius: '10px',
+                border: '2px solid #6366F1',
+                background: 'rgba(99,102,241,0.15)',
+                color: 'white',
+                fontWeight: 700,
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: '6px',
+                marginTop: '0.5rem',
+              }}
+            >
+              <QrCode size={18} /> PIX (Copia e Cola)
             </div>
 
             <button
@@ -139,24 +98,30 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
               onClick={handleProcessCheckout}
               disabled={loading}
             >
-              {loading ? 'Processando na Stone...' : `Pagar R$ ${course.price.toFixed(2)}`}
+              {loading ? 'Gerando PIX...' : `Gerar PIX de R$ ${course.price.toFixed(2).replace('.', ',')}`}
             </button>
           </>
         ) : (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#10B981', fontWeight: 700 }}>
-              <CheckCircle2 size={20} /> Transação Aprovada pela Stone!
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#F59E0B', fontWeight: 700 }}>
+              <Clock size={20} /> Aguardando pagamento
             </div>
             <p style={{ fontSize: '0.875rem', color: '#94A3B8' }}>
-              O pagamento foi processado com sucesso. O curso foi liberado em <strong>Meus Cursos</strong>.
+              Copie o código abaixo e pague no app do seu banco (PIX Copia e Cola). Assim que o pagamento for
+              confirmado, o curso aparece em <strong>Meus Cursos</strong>. Referência: <strong>{checkoutResult.stoneTransactionId}</strong>
             </p>
-            {checkoutResult.pixCode && (
-              <div className="c89-pix-code-box">
-                {checkoutResult.pixCode}
-              </div>
-            )}
-            <button className="c89-pay-btn" onClick={onSuccess}>
-              Começar a Assistir Agora
+            <div className="c89-pix-code-box">
+              {checkoutResult.pixCode}
+            </div>
+            <button className="c89-pay-btn" onClick={handleCopy}>
+              <Copy size={16} style={{ verticalAlign: 'middle', marginRight: '6px' }} />
+              {copied ? 'Código copiado!' : 'Copiar código PIX'}
+            </button>
+            <button
+              onClick={onSuccess}
+              style={{ background: 'none', border: 'none', color: '#94A3B8', fontSize: '0.85rem', cursor: 'pointer' }}
+            >
+              Já paguei, ir para Meus Cursos
             </button>
           </div>
         )}

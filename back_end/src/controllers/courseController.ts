@@ -3,7 +3,7 @@ import * as courseService from '../services/courseService';
 
 export async function getCourses(req: Request, res: Response) {
   try {
-    const userId = req.query.userId as string;
+    const userId = req.user?.id;
     const courses = await courseService.fetchVitrineCourses(userId);
     return res.json(courses);
   } catch (error: any) {
@@ -13,7 +13,7 @@ export async function getCourses(req: Request, res: Response) {
 
 export async function getMyCourses(req: Request, res: Response) {
   try {
-    const userId = req.query.userId as string;
+    const userId = req.user?.id;
     const myCourses = await courseService.fetchUserCourses(userId);
     return res.json(myCourses);
   } catch (error: any) {
@@ -24,7 +24,7 @@ export async function getMyCourses(req: Request, res: Response) {
 export async function getCourseDetails(req: Request, res: Response) {
   try {
     const id = req.params.id as string;
-    const userId = req.query.userId as string;
+    const userId = req.user?.id;
     const details = await courseService.fetchCourseById(id, userId);
     return res.json(details);
   } catch (error: any) {
