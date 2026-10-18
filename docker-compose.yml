@@ -1,0 +1,15 @@
+# Produção em qualquer servidor com Docker (alternativa ao Railway): docker compose up -d --build
+services:
+  clube89:
+    build: .
+    ports:
+      - "3333:3333"
+    env_file: back_end/.env
+    environment:
+      - DATABASE_URL=file:/data/clube89.db
+    volumes:
+      - clube89_data:/data
+    restart: always
+
+volumes:
+  clube89_data:

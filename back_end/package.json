@@ -8,7 +8,9 @@
     "build": "prisma generate && tsc",
     "start": "node dist/server.js",
     "db:push": "prisma db push",
-    "db:seed": "tsx prisma/seed.ts"
+    "db:seed": "tsx prisma/seed.ts",
+    "create-owner": "node dist/scripts/createOwner.js",
+    "start:prod": "prisma db push --skip-generate && node dist/scripts/createOwner.js && node dist/server.js"
   },
   "prisma": {
     "seed": "tsx prisma/seed.ts"
@@ -21,14 +23,14 @@
     "cors": "^2.8.6",
     "dotenv": "^17.4.2",
     "express": "^5.2.1",
-    "nodemailer": "^8.0.11"
+    "nodemailer": "^8.0.11",
+    "prisma": "^6.19.3"
   },
   "devDependencies": {
     "@types/cors": "^2.8.19",
     "@types/express": "^5.0.6",
     "@types/node": "^26.2.0",
     "@types/nodemailer": "^8.0.2",
-    "prisma": "^6.19.3",
     "tsx": "^4.23.12",
     "typescript": "^7.0.2"
   }
