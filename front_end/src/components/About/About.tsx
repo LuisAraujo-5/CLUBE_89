@@ -24,7 +24,9 @@ export const AcademyStats: React.FC = () => (
 export const AboutSection: React.FC = () => (
   <section className="c89-about" aria-labelledby="c89-sobre-title">
     <div className="c89-about-media">
-      <img src={wallImg} alt="Parede da academia com o logo do CLUBE 89" loading="lazy" />
+      <div className="c89-about-frame">
+        <img src={wallImg} alt="Parede da academia com o logo do CLUBE 89" loading="lazy" />
+      </div>
       <div className="c89-about-badge">
         <span className="c89-about-badge-icon"><Trophy size={22} /></span>
         <div>
