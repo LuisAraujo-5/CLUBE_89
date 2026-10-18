@@ -55,3 +55,17 @@
   font-size: 0.8rem;
   color: var(--text-dim);
 }
+
+.c89-footer-social {
+  margin-left: 0.75rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(129, 216, 208, 0.35);
+  transition: border-color 0.2s ease;
+}
+
+.c89-footer-social:hover {
+  border-color: var(--accent);
+}
