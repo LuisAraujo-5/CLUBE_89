@@ -16,7 +16,7 @@ export const MyStudentsPage: React.FC = () => {
   const [showCreateModal, setShowCreateModal] = useState(false);
   const [newStudentName, setNewStudentName] = useState('');
   const [newStudentEmail, setNewStudentEmail] = useState('');
-  const [newStudentPassword, setNewStudentPassword] = useState('password123');
+  const [newStudentPassword, setNewStudentPassword] = useState('');
 
   const loadData = async () => {
     setLoading(true);
@@ -61,7 +61,7 @@ export const MyStudentsPage: React.FC = () => {
       setShowCreateModal(false);
       setNewStudentName('');
       setNewStudentEmail('');
-      setNewStudentPassword('password123');
+      setNewStudentPassword('');
       loadData();
     } catch (err: any) {
       alert(err.message || 'Erro ao cadastrar aluno');
@@ -338,6 +338,8 @@ export const MyStudentsPage: React.FC = () => {
                   type="text"
                   value={newStudentPassword}
                   onChange={(e) => setNewStudentPassword(e.target.value)}
+                  minLength={6}
+                  placeholder="Mínimo 6 caracteres"
                   required
                 />
               </div>

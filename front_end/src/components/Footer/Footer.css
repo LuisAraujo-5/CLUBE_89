@@ -55,3 +55,19 @@
   font-size: 0.8rem;
   color: var(--text-dim);
 }
+
+.c89-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  font-size: 0.85rem;
+}
+
+.c89-footer-links a {
+  color: var(--text-muted);
+  text-decoration: none;
+}
+
+.c89-footer-links a:hover {
+  color: var(--accent);
+}

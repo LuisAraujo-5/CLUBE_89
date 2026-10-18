@@ -1,6 +1,7 @@
 import React from 'react';
 import './Footer.css';
 import logoImg from '../../assets/IMG_0128.PNG';
+import { company, isPlaceholder } from '../../legal/companyInfo';
 
 export const Footer: React.FC = () => (
   <footer className="c89-footer">
@@ -13,19 +14,27 @@ export const Footer: React.FC = () => (
       <dl className="c89-footer-legal">
         <div>
           <dt>CNPJ</dt>
-          <dd>09.520.905/0001-67</dd>
+          <dd>{company.document.replace(/^CNPJ\s*/, '')}</dd>
         </div>
         <div>
           <dt>CREF</dt>
-          <dd>GO 016809</dd>
+          <dd>{company.cref}</dd>
         </div>
         <div>
           <dt>CREF PJ</dt>
-          <dd>GO 003407</dd>
+          <dd>{company.crefPj}</dd>
         </div>
       </dl>
 
-      <p className="c89-footer-copy">© {new Date().getFullYear()} CLUBE 89. Todos os direitos reservados.</p>
+      <nav className="c89-footer-links">
+        <a href="/termos">Termos de Uso</a>
+        <a href="/privacidade">Política de Privacidade</a>
+      </nav>
+
+      <p className="c89-footer-copy">
+        © {new Date().getFullYear()} {company.legalName}. Todos os direitos reservados.
+        {!isPlaceholder(company.email) && <> · {company.email}</>}
+      </p>
     </div>
   </footer>
 );
