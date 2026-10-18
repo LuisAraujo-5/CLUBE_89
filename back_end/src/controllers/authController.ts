@@ -1,5 +1,6 @@
 import { Request, Response } from 'express';
 import * as authService from '../services/authService';
+import * as passwordService from '../services/passwordService';
 
 export async function login(req: Request, res: Response) {
   try {
@@ -38,5 +39,43 @@ export async function logout(req: Request, res: Response) {
     return res.json({ message: 'Sessão encerrada' });
   } catch (error: any) {
     return res.status(500).json({ error: error.message || 'Erro ao sair' });
+  }
+}
+
+export async function forgotPassword(req: Request, res: Response) {
+  try {
+    await passwordService.requestPasswordReset(req.body?.email);
+    return res.json({ message: 'Se o e-mail estiver cadastrado, enviaremos um link para criar uma nova senha.' });
+  } catch (error: any) {
+    return res.status(400).json({ error: error.message || 'Erro ao solicitar nova senha' });
+  }
+}
+
+export async function resetPassword(req: Request, res: Response) {
+  try {
+    const { token, password } = req.body;
+    await passwordService.resetPassword(token, password);
+    return res.json({ message: 'Senha alterada. Entre com a nova senha.' });
+  } catch (error: any) {
+    return res.status(400).json({ error: error.message || 'Erro ao redefinir senha' });
+  }
+}
+
+export async function changePassword(req: Request, res: Response) {
+  try {
+    const { currentPassword, newPassword } = req.body;
+    await passwordService.changePassword(req.user!.id, req.token!, currentPassword, newPassword);
+    return res.json({ message: 'Senha alterada com sucesso' });
+  } catch (error: any) {
+    return res.status(400).json({ error: error.message || 'Erro ao trocar senha' });
+  }
+}
+
+export async function generateResetLink(req: Request, res: Response) {
+  try {
+    const result = await passwordService.generateResetLinkForUser(req.params.id as string);
+    return res.json(result);
+  } catch (error: any) {
+    return res.status(400).json({ error: error.message || 'Erro ao gerar link' });
   }
 }

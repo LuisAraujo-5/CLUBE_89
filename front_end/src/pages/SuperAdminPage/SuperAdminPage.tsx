@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import './SuperAdminPage.css';
 import { api } from '../../services/api';
-import { Users, CreditCard, BookOpen, ShieldAlert, Trash2, CheckCircle2, XCircle, RefreshCw, Activity, Flame, UserPlus } from 'lucide-react';
+import { Users, CreditCard, BookOpen, ShieldAlert, Trash2, CheckCircle2, XCircle, RefreshCw, Activity, Flame, UserPlus, KeyRound } from 'lucide-react';
 
 export const SuperAdminPage: React.FC = () => {
   const [subTab, setSubTab] = useState<'users' | 'payments' | 'courses' | 'engagement'>('users');
@@ -103,6 +103,21 @@ export const SuperAdminPage: React.FC = () => {
       loadUsers();
     } catch (err: any) {
       alert(err.message || 'Erro ao excluir usuário');
+    }
+  };
+
+  // Gera um link de nova senha para o proprietário mandar ao aluno (ex.: WhatsApp)
+  const handleGenerateResetLink = async (user: any) => {
+    try {
+      const { link, expiresInMinutes } = await api.generateResetLink(user.id);
+      const copied = await navigator.clipboard?.writeText(link).then(() => true).catch(() => false);
+      if (copied) {
+        alert(`Link de nova senha de ${user.name} copiado! Envie para o aluno. Ele vale por ${expiresInMinutes} minutos e só pode ser usado uma vez.`);
+      } else {
+        window.prompt(`Copie o link de nova senha de ${user.name} (vale por ${expiresInMinutes} minutos):`, link);
+      }
+    } catch (err: any) {
+      alert(err.message || 'Erro ao gerar link de nova senha');
     }
   };
 
@@ -286,6 +301,14 @@ export const SuperAdminPage: React.FC = () => {
                           </button>
                         </>
                       )}
+                      <button
+                        className="c89-nav-btn"
+                        onClick={() => handleGenerateResetLink(u)}
+                        title="Gerar link para o usuário criar uma nova senha"
+                        style={{ padding: '0.3rem 0.5rem', fontSize: '0.7rem' }}
+                      >
+                        <KeyRound size={14} /> Nova senha
+                      </button>
                       <button
                         className="c89-action-btn-danger"
                         onClick={() => handleDeleteUser(u.id)}

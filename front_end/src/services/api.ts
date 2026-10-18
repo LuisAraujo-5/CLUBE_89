@@ -31,6 +31,10 @@ export const api = {
   register: (name: string, email: string, password: string) => fetchApi('/auth/register', { method: 'POST', body: JSON.stringify({ name, email, password }) }),
   logout: () => fetchApi('/auth/logout', { method: 'POST' }),
   getMe: () => fetchApi('/auth/me'),
+  forgotPassword: (email: string) => fetchApi('/auth/forgot-password', { method: 'POST', body: JSON.stringify({ email }) }),
+  resetPassword: (token: string, password: string) => fetchApi('/auth/reset-password', { method: 'POST', body: JSON.stringify({ token, password }) }),
+  changePassword: (currentPassword: string, newPassword: string) =>
+    fetchApi('/auth/change-password', { method: 'POST', body: JSON.stringify({ currentPassword, newPassword }) }),
 
   // Courses
   // O usuário é identificado pelo token enviado no cabeçalho
@@ -57,6 +61,7 @@ export const api = {
   getSuperadminUsers: () => fetchApi('/superadmin/users'),
   updateUserRole: (userId: string, role: string) => fetchApi('/superadmin/users/role', { method: 'PATCH', body: JSON.stringify({ userId, role }) }),
   deleteUser: (userId: string) => fetchApi(`/superadmin/users/${userId}`, { method: 'DELETE' }),
+  generateResetLink: (userId: string) => fetchApi(`/superadmin/users/${userId}/reset-link`, { method: 'POST' }),
 
   getSuperadminPayments: () => fetchApi('/superadmin/payments'),
   updatePaymentStatus: (purchaseId: string, status: string) => fetchApi('/superadmin/payments/status', { method: 'PATCH', body: JSON.stringify({ purchaseId, status }) }),

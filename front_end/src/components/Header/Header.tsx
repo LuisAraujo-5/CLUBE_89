@@ -1,6 +1,6 @@
 import React from 'react';
 import './Header.css';
-import { BookOpen, Award, ShieldCheck, LogOut, User, Crown, Users } from 'lucide-react';
+import { BookOpen, Award, ShieldCheck, LogOut, User, Crown, Users, KeyRound } from 'lucide-react';
 import logoImg from '../../assets/IMG_0128.PNG';
 
 interface HeaderProps {
@@ -8,6 +8,7 @@ interface HeaderProps {
   setCurrentTab: (tab: string) => void;
   currentUser: { id: string; name: string; email: string; role: 'ALUNO' | 'ADMIN' | 'SUPERADMIN' } | null;
   onLogout: () => void;
+  onChangePassword: () => void;
   onOpenLogin: () => void;
 }
 
@@ -16,6 +17,7 @@ export const Header: React.FC<HeaderProps> = ({
   setCurrentTab,
   currentUser,
   onLogout,
+  onChangePassword,
   onOpenLogin,
 }) => {
   return (
@@ -96,6 +98,14 @@ export const Header: React.FC<HeaderProps> = ({
                 : 'ALUNO'}
             </span>
             <span style={{ fontWeight: 600, fontSize: '0.9rem' }}>{currentUser.name}</span>
+            <button
+              className="c89-nav-btn"
+              onClick={onChangePassword}
+              title="Trocar senha"
+              style={{ padding: '0.4rem 0.6rem' }}
+            >
+              <KeyRound size={16} />
+            </button>
             <button
               className="c89-nav-btn"
               onClick={onLogout}

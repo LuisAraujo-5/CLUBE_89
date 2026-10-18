@@ -1,3 +1,4 @@
+import 'dotenv/config';
 import { PrismaClient, Role, AccessType, PaymentStatus } from '@prisma/client';
 
 import { hashPassword } from '../src/lib/password';

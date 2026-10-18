@@ -28,7 +28,13 @@ npm run dev                 # http://localhost:5173
 
 A confirmação automática (webhook) só é aceita com o cabeçalho `x-webhook-secret` igual a `STONE_WEBHOOK_SECRET`.
 
+## Senha esquecida
+
+- Na tela de login, **Esqueci minha senha** envia um link (válido por 1 hora, uso único) para o e-mail do aluno. Configure `SMTP_HOST`, `SMTP_USER`, `SMTP_PASS` e `SMTP_FROM`; sem SMTP o link aparece só no log da API.
+- O proprietário também pode gerar o link em **Painel do proprietário → Usuários → Nova senha** e mandar pelo WhatsApp.
+- Logado, o aluno troca a senha pelo ícone de chave no topo do site.
+
 ## Produção
 
-- Defina `CORS_ORIGIN` com o domínio do site e `VITE_API_URL` (build do front) com o endereço da API.
+- Defina `APP_URL` e `CORS_ORIGIN` com o domínio do site e `VITE_API_URL` (build do front) com o endereço da API.
 - Não rode `db:seed` em produção: ele apaga o banco.
