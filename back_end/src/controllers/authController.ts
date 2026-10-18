@@ -24,15 +24,19 @@ export async function register(req: Request, res: Response) {
 }
 
 export async function getMe(req: Request, res: Response) {
+  if (!req.user) {
+    return res.status(401).json({ error: 'Sessão inválida ou expirada por novo login em outro dispositivo' });
+  }
+  return res.json({ user: req.user });
+}
+
+export async function logout(req: Request, res: Response) {
   try {
-    const authHeader = req.headers.authorization;
-    if (!authHeader) {
-      return res.status(401).json({ error: 'Token não fornecido' });
+    if (req.token) {
+      await authService.logoutSession(req.token);
     }
-    const token = authHeader.replace('Bearer ', '');
-    const result = await authService.getUserProfileByToken(token);
-    return res.json(result);
+    return res.json({ message: 'Sessão encerrada' });
   } catch (error: any) {
-    return res.status(401).json({ error: error.message || 'Erro ao buscar perfil' });
+    return res.status(500).json({ error: error.message || 'Erro ao sair' });
   }
 }

@@ -7,6 +7,10 @@ WORKDIR /app
 COPY package*.json ./
 RUN npm ci
 
+# Endereço público da API, embutido no build (ex.: --build-arg VITE_API_URL=https://api.seudominio.com.br/api)
+ARG VITE_API_URL
+ENV VITE_API_URL=$VITE_API_URL
+
 # Copy full source code and build
 COPY . .
 RUN npm run build

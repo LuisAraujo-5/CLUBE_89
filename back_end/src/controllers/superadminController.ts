@@ -13,6 +13,9 @@ export async function getUsers(_req: Request, res: Response) {
 export async function updateUserRole(req: Request, res: Response) {
   try {
     const { userId, role } = req.body;
+    if (userId === req.user!.id) {
+      return res.status(400).json({ error: 'Você não pode alterar o próprio nível de acesso' });
+    }
     const result = await superadminService.updateUserRole(userId, role);
     return res.json(result);
   } catch (error: any) {
@@ -23,6 +26,9 @@ export async function updateUserRole(req: Request, res: Response) {
 export async function deleteUser(req: Request, res: Response) {
   try {
     const { id } = req.params;
+    if (id === req.user!.id) {
+      return res.status(400).json({ error: 'Você não pode remover a própria conta' });
+    }
     await superadminService.deleteUserAccount(id as string);
     return res.json({ message: 'Usuário removido com sucesso' });
   } catch (error: any) {
@@ -99,8 +105,8 @@ export async function getAtRiskStudents(_req: Request, res: Response) {
 
 export async function markStudentAttendance(req: Request, res: Response) {
   try {
-    const { userId, status, createdById } = req.body;
-    const result = await superadminService.markStudentAttendance(userId, status, createdById);
+    const { userId, status } = req.body;
+    const result = await superadminService.markStudentAttendance(userId, status, req.user!.id);
     return res.json(result);
   } catch (error: any) {
     return res.status(400).json({ error: error.message || 'Erro ao marcar presença' });

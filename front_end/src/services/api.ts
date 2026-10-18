@@ -1,4 +1,4 @@
-const API_BASE = 'http://localhost:3333/api';
+export const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:3333/api';
 
 export async function fetchApi<T = any>(endpoint: string, options: RequestInit = {}): Promise<T> {
   const token = localStorage.getItem('c89_token');
@@ -16,7 +16,7 @@ export async function fetchApi<T = any>(endpoint: string, options: RequestInit =
     headers,
   });
 
-  const data = await response.json();
+  const data = await response.json().catch(() => ({}));
 
   if (!response.ok) {
     throw new Error(data.error || 'Erro na comunicação com a API');
@@ -28,19 +28,21 @@ export async function fetchApi<T = any>(endpoint: string, options: RequestInit =
 export const api = {
   // Auth
   login: (email: string, password: string) => fetchApi('/auth/login', { method: 'POST', body: JSON.stringify({ email, password }) }),
+  register: (name: string, email: string, password: string) => fetchApi('/auth/register', { method: 'POST', body: JSON.stringify({ name, email, password }) }),
+  logout: () => fetchApi('/auth/logout', { method: 'POST' }),
   getMe: () => fetchApi('/auth/me'),
 
   // Courses
-  getCourses: (userId?: string) => fetchApi(`/courses${userId ? `?userId=${userId}` : ''}`),
-  getMyCourses: (userId: string) => fetchApi(`/my-courses?userId=${userId}`),
-  getCourseDetails: (courseId: string, userId?: string) => fetchApi(`/courses/${courseId}${userId ? `?userId=${userId}` : ''}`),
+  // O usuário é identificado pelo token enviado no cabeçalho
+  getCourses: () => fetchApi('/courses'),
+  getMyCourses: () => fetchApi('/my-courses'),
+  getCourseDetails: (courseId: string) => fetchApi(`/courses/${courseId}`),
 
   // Progress
-  toggleProgress: (userId: string, lessonId: string) => fetchApi('/lessons/progress', { method: 'POST', body: JSON.stringify({ userId, lessonId }) }),
+  toggleProgress: (lessonId: string) => fetchApi('/lessons/progress', { method: 'POST', body: JSON.stringify({ lessonId }) }),
 
-  // Checkout Stone
-  processCheckout: (userId: string, courseId: string, paymentMethod: string) => fetchApi('/checkout/pay', { method: 'POST', body: JSON.stringify({ userId, courseId, paymentMethod }) }),
-  triggerStoneWebhook: (stoneTransactionId: string) => fetchApi('/webhooks/stone', { method: 'POST', body: JSON.stringify({ stoneTransactionId, event: 'transaction.paid', status: 'PAID' }) }),
+  // Checkout PIX
+  processCheckout: (courseId: string, paymentMethod: string) => fetchApi('/checkout/pay', { method: 'POST', body: JSON.stringify({ courseId, paymentMethod }) }),
 
   // Admin
   createCourse: (data: any) => fetchApi('/admin/courses', { method: 'POST', body: JSON.stringify(data) }),
@@ -65,6 +67,6 @@ export const api = {
 
   getSuperadminEngagement: () => fetchApi('/superadmin/engagement'),
   getSuperadminAtRiskStudents: () => fetchApi('/superadmin/at-risk-students'),
-  markAttendance: (userId: string, status: 'PRESENT' | 'ABSENT', createdById?: string) =>
-    fetchApi('/admin/attendance', { method: 'POST', body: JSON.stringify({ userId, status, createdById }) }),
+  markAttendance: (userId: string, status: 'PRESENT' | 'ABSENT') =>
+    fetchApi('/admin/attendance', { method: 'POST', body: JSON.stringify({ userId, status }) }),
 };

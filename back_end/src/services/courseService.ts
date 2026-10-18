@@ -128,8 +128,9 @@ export async function fetchCourseById(courseId: string, userId?: string) {
     lessons: module.lessons.map((lesson: any) => ({
       id: lesson.id,
       title: lesson.title,
-      youtubeUrl: lesson.youtubeUrl,
-      youtubeVideoId: lesson.youtubeVideoId,
+      // Vídeos só são enviados para quem tem acesso ao curso
+      youtubeUrl: hasAccess ? lesson.youtubeUrl : null,
+      youtubeVideoId: hasAccess ? lesson.youtubeVideoId : null,
       duration: lesson.duration,
       order: lesson.order,
       completed: completedLessonIds.has(lesson.id),

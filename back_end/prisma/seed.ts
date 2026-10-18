@@ -1,6 +1,9 @@
 import { PrismaClient, Role, AccessType, PaymentStatus } from '@prisma/client';
 
+import { hashPassword } from '../src/lib/password';
+
 const prisma = new PrismaClient();
+const seedPassword = hashPassword(process.env.SEED_PASSWORD || 'password123');
 
 async function main() {
   console.log('🌱 Starting database seeding for CLUBE 89 LMS...');
@@ -20,7 +23,7 @@ async function main() {
     data: {
       name: 'Super Admin Clube 89',
       email: 'superadmin@clube89.com',
-      password: 'password123',
+      password: seedPassword,
       role: Role.SUPERADMIN,
     },
   });
@@ -29,7 +32,7 @@ async function main() {
     data: {
       name: 'Administrador Clube 89',
       email: 'admin@clube89.com',
-      password: 'password123',
+      password: seedPassword,
       role: Role.ADMIN,
     },
   });
@@ -38,7 +41,7 @@ async function main() {
     data: {
       name: 'Carlos Aluno',
       email: 'aluno@clube89.com',
-      password: 'password123',
+      password: seedPassword,
       role: Role.ALUNO,
     },
   });

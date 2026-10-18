@@ -1,4 +1,5 @@
 import { prisma } from '../lib/prisma';
+import { hashPassword } from '../lib/password';
 
 function extractYouTubeVideoId(url: string): string {
   const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|\&v=)([^#\&\?]*).*/;
@@ -55,7 +56,7 @@ export async function grantCourtesyAccess(userEmail: string, courseId: string) {
     throw new Error('E-mail do aluno e courseId são obrigatórios');
   }
 
-  const user = await prisma.user.findUnique({ where: { email: userEmail } });
+  const user = await prisma.user.findUnique({ where: { email: userEmail.trim().toLowerCase() } });
   if (!user) {
     throw new Error('Usuário não encontrado');
   }
@@ -111,6 +112,7 @@ export async function createStudentByAdmin(name: string, email: string, password
     throw new Error('Nome e e-mail são obrigatórios');
   }
 
+  email = email.trim().toLowerCase();
   const existingUser = await prisma.user.findUnique({ where: { email } });
   if (existingUser) {
     throw new Error('Já existe um usuário cadastrado com este e-mail');
@@ -120,7 +122,7 @@ export async function createStudentByAdmin(name: string, email: string, password
     data: {
       name,
       email,
-      password: password || 'password123',
+      password: hashPassword(password || 'password123'),
       role: 'ALUNO',
     },
   });
@@ -135,6 +137,7 @@ export async function createStudentByAdmin(name: string, email: string, password
     },
   });
 
-  return user;
+  const { password: _password, ...safeUser } = user;
+  return safeUser;
 }
 

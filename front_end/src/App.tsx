@@ -24,12 +24,23 @@ export function App() {
 
   // Auth Modal
   const [loginModalOpen, setLoginModalOpen] = useState(false);
-  const [loginEmail, setLoginEmail] = useState('superadmin@clube89.com');
-  const [loginPassword, setLoginPassword] = useState('password123');
+  const [authMode, setAuthMode] = useState<'login' | 'register'>('login');
+  const [registerName, setRegisterName] = useState('');
+  const [loginEmail, setLoginEmail] = useState('');
+  const [loginPassword, setLoginPassword] = useState('');
+
+  // Mantém o usuário logado ao recarregar a página
+  useEffect(() => {
+    if (!localStorage.getItem('c89_token')) return;
+    api
+      .getMe()
+      .then((data) => setCurrentUser(data.user))
+      .catch(() => localStorage.removeItem('c89_token'));
+  }, []);
 
   const loadVitrine = async () => {
     try {
-      const data = await api.getCourses(currentUser?.id);
+      const data = await api.getCourses();
       setCourses(data);
     } catch (err) {
       console.error('Error loading vitrine:', err);
@@ -39,7 +50,7 @@ export function App() {
   const loadMyCourses = async () => {
     if (!currentUser) return;
     try {
-      const data = await api.getMyCourses(currentUser.id);
+      const data = await api.getMyCourses();
       setMyCourses(data);
     } catch (err) {
       console.error('Error loading my courses:', err);
@@ -56,10 +67,14 @@ export function App() {
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     try {
-      const data = await api.login(loginEmail, loginPassword);
+      const data =
+        authMode === 'register'
+          ? await api.register(registerName, loginEmail, loginPassword)
+          : await api.login(loginEmail, loginPassword);
       setCurrentUser(data.user);
       localStorage.setItem('c89_token', data.token);
       setLoginModalOpen(false);
+      setLoginPassword('');
 
       if (data.user.role === 'SUPERADMIN') {
         setCurrentTab('superadmin');
@@ -73,7 +88,7 @@ export function App() {
 
   const handleOpenPlayer = async (courseId: string) => {
     try {
-      const data = await api.getCourseDetails(courseId, currentUser?.id);
+      const data = await api.getCourseDetails(courseId);
       if (!data.hasAccess) {
         return alert('Você ainda não possui acesso a este curso. Adquira-o na Vitrine.');
       }
@@ -92,7 +107,7 @@ export function App() {
   const handleToggleLessonProgress = async (lessonId: string) => {
     if (!currentUser) return alert('Faça login para salvar seu progresso');
     try {
-      await api.toggleProgress(currentUser.id, lessonId);
+      await api.toggleProgress(lessonId);
       handleOpenPlayer(activeCourseDetails.id);
       loadMyCourses();
     } catch (err) {
@@ -107,6 +122,9 @@ export function App() {
         setCurrentTab={setCurrentTab}
         currentUser={currentUser}
         onLogout={() => {
+          api.logout().catch(() => {});
+          localStorage.removeItem('c89_token');
+          setMyCourses([]);
           setCurrentUser(null);
           setCurrentTab('vitrine');
         }}
@@ -157,7 +175,6 @@ export function App() {
       {selectedCourseForBuy && currentUser && (
         <CheckoutModal
           course={selectedCourseForBuy}
-          userId={currentUser.id}
           onClose={() => setSelectedCourseForBuy(null)}
           onSuccess={() => {
             setSelectedCourseForBuy(null);
@@ -172,11 +189,12 @@ export function App() {
         <div className="c89-modal-overlay">
           <div className="c89-modal-card" style={{ maxWidth: '400px', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
             <img src={logoImg} alt="CLUBE 89" style={{ height: '54px', width: 'auto', marginBottom: '0.75rem', borderRadius: '8px' }} />
-            <h2 style={{ fontSize: '1.25rem', fontWeight: 800, textAlign: 'center' }}>Acessar CLUBE 89</h2>
-            <p style={{ fontSize: '0.85rem', color: '#94A3B8', textAlign: 'center' }}>
-              Escolha uma conta para testar ou insira suas credenciais:
-            </p>
+            <h2 style={{ fontSize: '1.25rem', fontWeight: 800, textAlign: 'center' }}>
+              {authMode === 'register' ? 'Criar conta no CLUBE 89' : 'Acessar CLUBE 89'}
+            </h2>
 
+            {/* Contas de teste aparecem só em desenvolvimento */}
+            {import.meta.env.DEV && authMode === 'login' && (
             <div style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap' }}>
               <button
                 style={{ flex: 1, padding: '0.5rem', fontSize: '0.725rem', borderRadius: '6px', border: '1px solid rgba(255,255,255,0.1)', background: 'rgba(255,255,255,0.05)', color: 'white', cursor: 'pointer' }}
@@ -206,20 +224,40 @@ export function App() {
                 Proprietário
               </button>
             </div>
+            )}
 
             <form onSubmit={handleLogin} style={{ display: 'flex', flexDirection: 'column', gap: '1rem', marginTop: '0.5rem' }}>
+              {authMode === 'register' && (
+                <div className="c89-form-group" style={{ marginBottom: 0 }}>
+                  <label>Nome</label>
+                  <input type="text" value={registerName} onChange={(e) => setRegisterName(e.target.value)} required />
+                </div>
+              )}
               <div className="c89-form-group" style={{ marginBottom: 0 }}>
                 <label>E-mail</label>
                 <input type="email" value={loginEmail} onChange={(e) => setLoginEmail(e.target.value)} required />
               </div>
               <div className="c89-form-group" style={{ marginBottom: 0 }}>
                 <label>Senha</label>
-                <input type="password" value={loginPassword} onChange={(e) => setLoginPassword(e.target.value)} required />
+                <input
+                  type="password"
+                  value={loginPassword}
+                  onChange={(e) => setLoginPassword(e.target.value)}
+                  minLength={authMode === 'register' ? 6 : undefined}
+                  required
+                />
               </div>
               <button className="c89-btn-submit" type="submit" style={{ marginTop: '0.5rem' }}>
-                Entrar
+                {authMode === 'register' ? 'Criar conta' : 'Entrar'}
               </button>
             </form>
+
+            <button
+              onClick={() => setAuthMode(authMode === 'register' ? 'login' : 'register')}
+              style={{ background: 'none', border: 'none', color: '#38BDF8', fontSize: '0.85rem', cursor: 'pointer', marginTop: '0.5rem' }}
+            >
+              {authMode === 'register' ? 'Já tenho conta. Entrar' : 'Não tem conta? Criar conta'}
+            </button>
 
             <button
               onClick={() => setLoginModalOpen(false)}

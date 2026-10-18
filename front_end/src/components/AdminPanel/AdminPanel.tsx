@@ -1,10 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import './AdminPanel.css';
-import { Gift, DollarSign, Video, BookOpen, Layers } from 'lucide-react';
+import { Gift, Video, BookOpen, Layers } from 'lucide-react';
+import { api } from '../../services/api';
 
 export const AdminPanel: React.FC = () => {
   const [courses, setCourses] = useState<any[]>([]);
-  const [salesReport, setSalesReport] = useState<any>(null);
 
   // Formulário de Novo Curso
   const [newCourse, setNewCourse] = useState({ title: '', description: '', price: '', coverUrl: '', isFree: false });
@@ -20,14 +20,7 @@ export const AdminPanel: React.FC = () => {
 
   const loadData = async () => {
     try {
-      const [coursesRes, reportRes] = await Promise.all([
-        fetch('http://localhost:3333/api/courses'),
-        fetch('http://localhost:3333/api/admin/sales-report'),
-      ]);
-      const coursesData = await coursesRes.json();
-      const reportData = await reportRes.json();
-      setCourses(coursesData);
-      setSalesReport(reportData);
+      setCourses(await api.getCourses());
     } catch (err) {
       console.error('Error loading admin data:', err);
     }
@@ -40,11 +33,11 @@ export const AdminPanel: React.FC = () => {
   const handleCreateCourse = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!newCourse.title) return alert('Informe o título');
-    await fetch('http://localhost:3333/api/admin/courses', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(newCourse),
-    });
+    try {
+      await api.createCourse(newCourse);
+    } catch (err: any) {
+      return alert(err.message || 'Erro ao criar curso');
+    }
     alert('Curso cadastrado com sucesso!');
     setNewCourse({ title: '', description: '', price: '', coverUrl: '', isFree: false });
     loadData();
@@ -53,11 +46,11 @@ export const AdminPanel: React.FC = () => {
   const handleCreateModule = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!newModule.courseId || !newModule.title) return alert('Preencha os campos');
-    await fetch('http://localhost:3333/api/admin/modules', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(newModule),
-    });
+    try {
+      await api.createModule(newModule);
+    } catch (err: any) {
+      return alert(err.message || 'Erro ao criar módulo');
+    }
     alert('Módulo adicionado com sucesso!');
     setNewModule({ courseId: '', title: '' });
     loadData();
@@ -66,11 +59,11 @@ export const AdminPanel: React.FC = () => {
   const handleCreateLesson = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!newLesson.moduleId || !newLesson.title || !newLesson.youtubeUrl) return alert('Preencha os campos');
-    await fetch('http://localhost:3333/api/admin/lessons', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(newLesson),
-    });
+    try {
+      await api.createLesson(newLesson);
+    } catch (err: any) {
+      return alert(err.message || 'Erro ao cadastrar aula');
+    }
     alert('Aula cadastrada com suporte a YouTube!');
     setNewLesson({ moduleId: '', title: '', youtubeUrl: '', duration: '' });
     loadData();
@@ -79,18 +72,13 @@ export const AdminPanel: React.FC = () => {
   const handleGrantCourtesy = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!courtesy.userEmail || !courtesy.courseId) return alert('Preencha os campos');
-    const res = await fetch('http://localhost:3333/api/admin/courtesy', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(courtesy),
-    });
-    if (res.ok) {
+    try {
+      await api.grantCourtesy(courtesy);
       alert('Acesso cortesia concedido no banco de dados!');
       setCourtesy({ userEmail: '', courseId: '' });
       loadData();
-    } else {
-      const data = await res.json();
-      alert(data.error || 'Erro ao conceder cortesia');
+    } catch (err: any) {
+      alert(err.message || 'Erro ao conceder cortesia');
     }
   };
 

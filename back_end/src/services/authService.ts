@@ -1,5 +1,6 @@
 import { prisma } from '../lib/prisma';
 import crypto from 'crypto';
+import { hashPassword, isHashed, verifyPassword } from '../lib/password';
 
 async function updateActivityAndLog(userId: string, deviceInfo?: string, ipAddress?: string) {
   await prisma.accessLog.create({
@@ -58,9 +59,14 @@ export async function loginUser(email: string, password: string, deviceInfo?: st
     throw new Error('E-mail e senha são obrigatórios');
   }
 
-  const user = await prisma.user.findUnique({ where: { email } });
-  if (!user || user.password !== password) {
+  const user = await prisma.user.findUnique({ where: { email: email.trim().toLowerCase() } });
+  if (!user || !verifyPassword(password, user.password)) {
     throw new Error('Credenciais inválidas');
+  }
+
+  // Converte senhas antigas em texto puro para hash no primeiro login
+  if (!isHashed(user.password)) {
+    await prisma.user.update({ where: { id: user.id }, data: { password: hashPassword(password) } });
   }
 
   // REGRA ANTI-COMPARTILHAMENTO (#19): Invalida sessões ativas anteriores
@@ -101,6 +107,10 @@ export async function registerUser(name: string, email: string, password: string
   if (!name || !email || !password) {
     throw new Error('Preencha todos os campos obrigatórios');
   }
+  if (password.length < 6) {
+    throw new Error('A senha deve ter pelo menos 6 caracteres');
+  }
+  email = email.trim().toLowerCase();
 
   const existingUser = await prisma.user.findUnique({ where: { email } });
   if (existingUser) {
@@ -111,7 +121,7 @@ export async function registerUser(name: string, email: string, password: string
     data: {
       name,
       email,
-      password,
+      password: hashPassword(password),
       role: 'ALUNO',
     },
   });
@@ -155,4 +165,8 @@ export async function getUserProfileByToken(token: string) {
       role: session.user.role,
     },
   };
+}
+
+export async function logoutSession(token: string) {
+  await prisma.session.updateMany({ where: { token }, data: { isActive: false } });
 }

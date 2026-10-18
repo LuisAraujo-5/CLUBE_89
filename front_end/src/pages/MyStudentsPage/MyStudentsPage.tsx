@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import './MyStudentsPage.css';
 import { api } from '../../services/api';
-import { Users, Activity, UserPlus, RefreshCw, Flame, UserX } from 'lucide-react';
+import { Users, Activity, UserPlus, RefreshCw, Flame } from 'lucide-react';
 
 export const MyStudentsPage: React.FC = () => {
   const [subTab, setSubTab] = useState<'list' | 'engagement'>('list');
