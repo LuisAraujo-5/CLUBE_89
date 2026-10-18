@@ -2,6 +2,7 @@ import React from 'react';
 import './VitrinePage.css';
 import { CourseCard } from '../../components/CourseCard/CourseCard';
 import { ArrowRight, Check } from 'lucide-react';
+import { AboutSection, AcademyStats, PlansSection } from '../../components/About/About';
 import { ContactSection } from '../../components/Contact/Contact';
 import { ModalitiesSection, PastEventsSection } from '../../components/ClubSections/ClubSections';
 import heroGymImg from '../../assets/hero_gym.jpg';
@@ -83,6 +84,10 @@ export const VitrinePage: React.FC<VitrinePageProps> = ({
         </div>
       </section>
 
+      <AcademyStats />
+
+      <AboutSection />
+
       {/* Diferenciais */}
       <section className="c89-benefits-section">
         <div className="c89-benefits-intro">
@@ -107,6 +112,8 @@ export const VitrinePage: React.FC<VitrinePageProps> = ({
       </section>
 
       <ModalitiesSection />
+
+      <PlansSection />
 
       {/* Vitrine de minicursos e infoprodutos */}
       <section id="c89-vitrine-grid-section" className="c89-courses-section">
