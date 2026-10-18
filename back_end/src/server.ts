@@ -1,5 +1,7 @@
 import express from 'express';
 import cors from 'cors';
+import fs from 'fs';
+import path from 'path';
 import dotenv from 'dotenv';
 import { router } from './routes';
 
@@ -14,6 +16,14 @@ app.use(cors(allowedOrigins.length ? { origin: allowedOrigins } : undefined));
 app.use(express.json());
 
 app.use('/api', router);
+app.use('/api', (_req, res) => res.status(404).json({ error: 'Rota não encontrada' }));
+
+// Em produção a API também entrega o site (build do front_end), tudo no mesmo domínio.
+const staticDir = path.resolve(process.env.STATIC_DIR || path.join(__dirname, '..', 'public'));
+if (fs.existsSync(path.join(staticDir, 'index.html'))) {
+  app.use(express.static(staticDir));
+  app.get('/{*splat}', (_req, res) => res.sendFile(path.join(staticDir, 'index.html')));
+}
 
 app.listen(PORT, () => {
   console.log(`🚀 CLUBE 89 LMS API Server running on port ${PORT}`);

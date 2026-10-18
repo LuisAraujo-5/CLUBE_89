@@ -7,6 +7,9 @@ const prisma = new PrismaClient();
 const seedPassword = hashPassword(process.env.SEED_PASSWORD || 'password123');
 
 async function main() {
+  if (process.env.NODE_ENV === 'production') {
+    throw new Error('O seed APAGA o banco e não roda em produção. Para criar o proprietário use OWNER_EMAIL/OWNER_PASSWORD.');
+  }
   console.log('🌱 Starting database seeding for CLUBE 89 LMS...');
 
   // Clear existing tables in correct order

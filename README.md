@@ -36,5 +36,8 @@ A confirmação automática (webhook) só é aceita com o cabeçalho `x-webhook-
 
 ## Produção
 
-- Defina `APP_URL` e `CORS_ORIGIN` com o domínio do site e `VITE_API_URL` (build do front) com o endereço da API.
+Passo a passo para colocar no ar em [DEPLOY.md](DEPLOY.md). Resumo:
+
+- O `Dockerfile` da raiz junta site e API num serviço só, no mesmo domínio. O banco fica em `/data` (disco persistente).
+- A conta do proprietário é criada ao iniciar a partir de `OWNER_EMAIL` e `OWNER_PASSWORD`, sem apagar nada.
 - Não rode `db:seed` em produção: ele apaga o banco.
