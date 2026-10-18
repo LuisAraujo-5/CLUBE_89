@@ -1,0 +1,26 @@
+.c89-footer {
+  border-top: 1px solid var(--border-color);
+  padding: 1.5rem 2rem;
+  color: var(--text-dim);
+  font-size: 0.8rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.c89-footer-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+
+.c89-footer-links a {
+  color: var(--text-muted);
+  text-decoration: none;
+}
+
+.c89-footer-links a:hover {
+  color: var(--accent-cyan);
+}

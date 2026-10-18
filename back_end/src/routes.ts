@@ -38,6 +38,7 @@ router.post('/auth/logout', authController.logout);
 router.post('/auth/forgot-password', authController.forgotPassword);
 router.post('/auth/reset-password', authController.resetPassword);
 router.post('/auth/change-password', requireAuth, authController.changePassword);
+router.post('/auth/accept-terms', requireAuth, authController.acceptTerms);
 
 // Cursos & Vitrine (Área do Aluno)
 router.get('/courses', courseController.getCourses);
