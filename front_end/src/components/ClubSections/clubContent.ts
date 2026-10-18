@@ -24,11 +24,11 @@ export const MODALITIES: Modality[] = [
   },
   {
     name: 'Cross Training',
-    text: 'Treino funcional de alta intensidade que mistura força, fôlego e resistência em circuitos, para quem gosta de sair da aula suado e desafiado.',
+    text: 'Circuitos rápidos e intensos que trabalham força, fôlego e resistência no mesmo treino. Cada aula é diferente da anterior, então a rotina nunca cansa. Você sai suado, desafiado e com aquela sensação de dever cumprido. Vem descobrir do que o seu corpo é capaz.',
   },
   {
     name: 'Spinning',
-    text: 'Aula de bike indoor com música para queimar calorias e ganhar condicionamento cardiovascular, no seu ritmo e em grupo.',
+    text: 'Música alta e a turma pedalando junto, no embalo de cada batida. O spinning queima muitas calorias, fortalece pernas e glúteos e melhora o condicionamento sem impacto nas articulações. Você controla a carga da bike e pedala no seu ritmo, seja iniciante ou experiente.',
   },
 ];
 
