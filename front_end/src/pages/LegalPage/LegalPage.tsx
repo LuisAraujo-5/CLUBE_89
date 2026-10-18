@@ -3,7 +3,7 @@ import React from 'react';
 // Dados de quem vende. Preencha o CNPJ/razão social quando tiver; a linha só aparece se estiver preenchida.
 const EMPRESA = 'CLUBE 89';
 const RAZAO_SOCIAL_CNPJ = '';
-const CIDADE = 'Porteirão, Goiás';
+const CIDADE = 'Avenida Goiânia, S/N, Porteirão, Goiás';
 const WHATSAPP = '+55 64 99213-4609';
 const RESPONSAVEL = 'Vanessa, personal e proprietária';
 const ATUALIZADO_EM = '18 de outubro de 2026';
