@@ -20,6 +20,7 @@ export const MODALITIES: Modality[] = [
   {
     name: 'Muay Thai',
     text: 'Técnica, defesa pessoal e condicionamento físico no mesmo treino.',
+    detail: 'A partir das 18h',
   },
   {
     name: 'Cross Training',
@@ -28,10 +29,6 @@ export const MODALITIES: Modality[] = [
   {
     name: 'Spinning',
     text: 'Aula de bike indoor com música para queimar calorias e ganhar condicionamento.',
-  },
-  {
-    name: 'Corre89',
-    text: 'O grupo de corrida do CLUBE 89, para quem quer começar ou voltar a correr acompanhado.',
   },
 ];
 
@@ -61,12 +58,17 @@ export const PAST_EVENTS: ClubEvent[] = [
   },
   {
     title: 'Reality Fit',
-    text: 'Desafio especial do CLUBE 89, com os melhores momentos nos destaques do Instagram.',
+    text: 'Competição amigável entre alunos: uma semana de desafios, como 200 agachamentos e 200 passadas, com pontos por desafio concluído e votação por enquete no Instagram.',
     url: INSTAGRAM_URL,
   },
   {
     title: 'Desafio Masculino',
-    text: 'Edição do desafio só para os homens da academia.',
+    text: 'Edição do desafio só para os homens da academia, realizada em 2024.',
+    url: INSTAGRAM_URL,
+  },
+  {
+    title: 'Corre89',
+    text: 'Evento de corrida com alunos do CLUBE 89. Depois dele, muitos seguiram correndo na própria rotina, mas sempre unidos.',
     url: INSTAGRAM_URL,
   },
   {
