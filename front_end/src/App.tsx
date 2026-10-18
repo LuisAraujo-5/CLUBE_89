@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { api } from './services/api';
 import { Header } from './components/Header/Header';
 import { CheckoutModal } from './components/CheckoutModal/CheckoutModal';
+import { Footer } from './components/Footer/Footer';
 import logoImg from './assets/IMG_0128.PNG';
 
 import { VitrinePage } from './pages/VitrinePage/VitrinePage';
@@ -193,6 +194,8 @@ export function App() {
 
         {currentTab === 'superadmin' && currentUser?.role === 'SUPERADMIN' && <SuperAdminPage />}
       </main>
+
+      <Footer />
 
       {selectedCourseForBuy && currentUser && (
         <CheckoutModal
