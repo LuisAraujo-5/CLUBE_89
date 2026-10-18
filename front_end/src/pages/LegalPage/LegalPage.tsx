@@ -5,6 +5,7 @@ const EMPRESA = 'CLUBE 89';
 const RAZAO_SOCIAL_CNPJ = '';
 const CIDADE = 'Porteirão, Goiás';
 const WHATSAPP = '+55 64 99213-4609';
+const RESPONSAVEL = 'Vanessa, personal e proprietária';
 const ATUALIZADO_EM = '18 de outubro de 2026';
 
 const sectionStyle: React.CSSProperties = { marginTop: '1.5rem' };
@@ -23,7 +24,7 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 function Contato() {
   return (
     <p style={pStyle}>
-      {EMPRESA}, {CIDADE}. {RAZAO_SOCIAL_CNPJ && <>{RAZAO_SOCIAL_CNPJ}. </>}WhatsApp: {WHATSAPP}.
+      {EMPRESA}, {CIDADE}. {RAZAO_SOCIAL_CNPJ && <>{RAZAO_SOCIAL_CNPJ}. </>}Responsável: {RESPONSAVEL}. WhatsApp: {WHATSAPP}.
     </p>
   );
 }
