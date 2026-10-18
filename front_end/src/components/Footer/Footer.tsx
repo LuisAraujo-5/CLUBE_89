@@ -9,6 +9,14 @@ export const Footer: React.FC = () => (
       <div className="c89-footer-brand">
         <img src={logoImg} alt="CLUBE 89" className="c89-footer-logo" />
         <span>CLUBE 89</span>
+        <a
+          className="c89-footer-social"
+          href="https://www.instagram.com/clubee89/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Instagram @clubee89
+        </a>
       </div>
 
       <dl className="c89-footer-legal">
