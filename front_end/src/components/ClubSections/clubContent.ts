@@ -54,27 +54,27 @@ export const PAST_EVENTS: ClubEvent[] = [
   },
   {
     title: 'Desafio 30 dias de Dança',
-    text: 'Um mês de aulas de dança para as alunas, encerrado com chave de ouro: muita alegria, risada e conexão, e uma homenagem à Dançarina 01 da turma.',
+    text: 'Um mês inteiro de aulas de dança em que as alunas trocaram a rotina por música, coreografia e movimento. O desafio terminou com chave de ouro, com muita alegria, risada e conexão, e uma homenagem especial à Dançarina 01 da turma.',
     url: 'https://www.instagram.com/clubee89/p/DdM7fLRFPMf/',
   },
   {
     title: 'Aulão de Dia das Mães',
-    text: 'Uma aula na areia da Arena Pátio do Posto para suar, rir, dançar e pular. O convite foi para todas: mães, madrinhas e mães das amigas.',
+    text: 'Uma aula ao ar livre, na areia da Arena Pátio do Posto, para lembrar que mulher nenhuma nasceu só para cuidar dos outros: também nasceu para se cuidar, se divertir e viver. O convite foi para todas, mães, madrinhas e mães das amigas. Teve dança, pulos, muito suor e risada, e a quadra virou um encontro de alegria.',
     url: 'https://www.instagram.com/clubee89/reel/DYH29ADug52/',
   },
   {
     title: 'Muay Thai no ringue',
-    text: 'Pouco tempo depois de começar o Muay Thai, a equipe do CLUBE 89 lutou boxe no campeonato estadual Construindo Campeões. Saiu sem derrotas e com experiência para a próxima disputa.',
+    text: 'Pouco tempo depois de começar o Muay Thai, a equipe do CLUBE 89 já estava no ringue, lutando boxe no campeonato estadual Construindo Campeões. Tudo saiu como foi treinado: nenhuma derrota e muita experiência para a próxima disputa, que já está marcada. Aqui a gente ensina o que vive, com prática e verdade.',
     url: 'https://www.instagram.com/clubee89/reel/DXCgTA5Dje1/',
   },
   {
     title: 'Desafio Masculino',
-    text: 'Desafio só para os homens da academia, já com duas edições, com provas de força, resistência e persistência.',
+    text: 'Desafio só para os homens da academia, já com duas edições. As provas testam força, resistência e persistência, num clima de competição que puxa cada participante a ir além do próprio limite, sempre com espírito de equipe.',
     url: 'https://www.instagram.com/clubee89/p/DRFYcTakRKa/',
   },
   {
     title: 'Corre89',
-    text: 'Evento de corrida com alunos do CLUBE 89. Depois dele, muitos seguiram correndo na própria rotina, mas sempre unidos.',
+    text: 'Evento de corrida que levou alunos do CLUBE 89 para a rua. A corrida acabou, mas o hábito ficou: muitos seguiram correndo na própria rotina, cada um no seu ritmo, mas sempre unidos como equipe. Prova de que um bom evento pode mudar a rotina de quem participa.',
     url: INSTAGRAM_URL,
   },
   {
