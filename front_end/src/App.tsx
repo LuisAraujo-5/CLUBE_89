@@ -11,6 +11,7 @@ import { MyStudentsPage } from './pages/MyStudentsPage/MyStudentsPage';
 import { AdminPanel } from './components/AdminPanel/AdminPanel';
 import { SuperAdminPage } from './pages/SuperAdminPage/SuperAdminPage';
 import { ChangePasswordModal, ResetPasswordModal } from './components/PasswordModals/PasswordModals';
+import { WhatsAppFloat } from './components/Contact/Contact';
 import { Footer } from './components/Footer/Footer';
 import { TermsAcceptModal, TermsCheckbox } from './components/TermsAcceptModal/TermsAcceptModal';
 import { PrivacyPage, TermsPage } from './pages/LegalPage/LegalPage';
@@ -228,6 +229,7 @@ export function App() {
       </main>
 
       <Footer />
+      <WhatsAppFloat />
 
       {selectedCourseForBuy && currentUser && (
         <CheckoutModal

@@ -2,6 +2,7 @@ import React from 'react';
 import './VitrinePage.css';
 import { CourseCard } from '../../components/CourseCard/CourseCard';
 import { ArrowRight, Check } from 'lucide-react';
+import { ContactSection } from '../../components/Contact/Contact';
 import { ModalitiesSection, PastEventsSection } from '../../components/ClubSections/ClubSections';
 import heroGymImg from '../../assets/hero_gym.jpg';
 
@@ -134,6 +135,8 @@ export const VitrinePage: React.FC<VitrinePageProps> = ({
       </section>
 
       <PastEventsSection />
+
+      <ContactSection />
     </div>
   );
 };
