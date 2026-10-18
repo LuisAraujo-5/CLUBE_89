@@ -57,7 +57,7 @@
 
 .c89-player-volume-widget:hover {
   background: rgba(14, 18, 20, 0.95);
-  border-color: rgba(94, 196, 211, 0.4);
+  border-color: rgba(129, 216, 208, 0.4);
 }
 
 .c89-volume-btn {
@@ -94,8 +94,8 @@
   width: 12px;
   height: 12px;
   border-radius: 50%;
-  background: #5EC4D3;
-  box-shadow: 0 0 8px rgba(94, 196, 211, 0.8);
+  background: #81D8D0;
+  box-shadow: 0 0 8px rgba(129, 216, 208, 0.8);
   cursor: pointer;
 }
 
@@ -103,8 +103,8 @@
   width: 12px;
   height: 12px;
   border-radius: 50%;
-  background: #5EC4D3;
-  box-shadow: 0 0 8px rgba(94, 196, 211, 0.8);
+  background: #81D8D0;
+  box-shadow: 0 0 8px rgba(129, 216, 208, 0.8);
   cursor: pointer;
   border: none;
 }

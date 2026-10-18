@@ -39,7 +39,7 @@ export const LessonSidebar: React.FC<LessonSidebarProps> = ({
       <div className="c89-progress-box">
         <div className="c89-progress-header">
           <span>Progresso do Curso</span>
-          <span style={{ color: '#5EC4D3' }}>{percent}%</span>
+          <span style={{ color: '#81D8D0' }}>{percent}%</span>
         </div>
         <div className="c89-progress-bar-bg">
           <div className="c89-progress-bar-fill" style={{ width: `${percent}%` }} />
@@ -77,7 +77,7 @@ export const LessonSidebar: React.FC<LessonSidebarProps> = ({
                     )}
                   </div>
                 </div>
-                {isActive && <Play size={14} color="#5EC4D3" />}
+                {isActive && <Play size={14} color="#81D8D0" />}
               </div>
             );
           })}

@@ -134,7 +134,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
-  box-shadow: 0 10px 28px -10px rgba(94, 196, 211, 0.65);
+  box-shadow: 0 10px 28px -10px rgba(129, 216, 208, 0.65);
   transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
 
@@ -145,7 +145,7 @@
 .c89-btn-cta-cyan:hover {
   background: var(--accent-hover);
   transform: translateY(-1px);
-  box-shadow: 0 14px 32px -10px rgba(94, 196, 211, 0.75);
+  box-shadow: 0 14px 32px -10px rgba(129, 216, 208, 0.75);
 }
 
 .c89-btn-cta-cyan:hover svg {
@@ -259,7 +259,7 @@
 }
 
 .c89-benefit-row:hover {
-  border-top-color: rgba(94, 196, 211, 0.5);
+  border-top-color: rgba(129, 216, 208, 0.5);
 }
 
 .c89-benefit-num {
@@ -268,7 +268,7 @@
   font-weight: 700;
   line-height: 1;
   color: transparent;
-  -webkit-text-stroke: 1px rgba(94, 196, 211, 0.7);
+  -webkit-text-stroke: 1px rgba(129, 216, 208, 0.7);
   font-variant-numeric: tabular-nums;
   transition: color 0.25s ease;
 }

@@ -33,7 +33,7 @@ export const Header: React.FC<HeaderProps> = ({
           onClick={() => setCurrentTab('vitrine')}
         >
           <BookOpen size={18} />
-          Vitrine de Cursos
+          <span className="c89-nav-label">Vitrine de Cursos</span>
         </button>
 
         {currentUser && (
@@ -54,12 +54,12 @@ export const Header: React.FC<HeaderProps> = ({
             {currentUser.role === 'ALUNO' ? (
               <>
                 <Award size={18} />
-                Meus Cursos
+                <span className="c89-nav-label">Meus Cursos</span>
               </>
             ) : (
               <>
-                <Users size={18} color="#5EC4D3" />
-                Meus Alunos
+                <Users size={18} color="#81D8D0" />
+                <span className="c89-nav-label">Meus Alunos</span>
               </>
             )}
           </button>
@@ -71,7 +71,7 @@ export const Header: React.FC<HeaderProps> = ({
             onClick={() => setCurrentTab('admin')}
           >
             <ShieldCheck size={18} />
-            Painel do Personal
+            <span className="c89-nav-label">Painel do Personal</span>
           </button>
         )}
 
@@ -79,10 +79,10 @@ export const Header: React.FC<HeaderProps> = ({
           <button
             className={`c89-nav-btn ${currentTab === 'superadmin' ? 'active' : ''}`}
             onClick={() => setCurrentTab('superadmin')}
-            style={{ color: '#5EC4D3' }}
+            style={{ color: '#81D8D0' }}
           >
             <Crown size={18} />
-            Painel do Proprietário
+            <span className="c89-nav-label">Painel do Proprietário</span>
           </button>
         )}
       </nav>
@@ -97,7 +97,7 @@ export const Header: React.FC<HeaderProps> = ({
                 ? 'PERSONAL TRAINER'
                 : 'ALUNO'}
             </span>
-            <span style={{ fontWeight: 600, fontSize: '0.9rem' }}>{currentUser.name}</span>
+            <span className="c89-user-name">{currentUser.name}</span>
             <button
               className="c89-nav-btn"
               onClick={onChangePassword}

@@ -16,7 +16,7 @@ export const MyCoursesPage: React.FC<MyCoursesPageProps> = ({
   return (
     <div className="c89-my-courses-container">
       <h1 style={{ fontSize: '1.5rem', fontWeight: 800, display: 'flex', alignItems: 'center', gap: '8px' }}>
-        <Award color="#5EC4D3" /> Meus Cursos Adquiridos
+        <Award color="#81D8D0" /> Meus Cursos Adquiridos
       </h1>
 
       {myCourses.length === 0 ? (
