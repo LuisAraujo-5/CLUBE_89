@@ -18,7 +18,7 @@ export const SuperAdminPage: React.FC = () => {
   const [showCreateStudentModal, setShowCreateStudentModal] = useState(false);
   const [newStudentName, setNewStudentName] = useState('');
   const [newStudentEmail, setNewStudentEmail] = useState('');
-  const [newStudentPassword, setNewStudentPassword] = useState('password123');
+  const [newStudentPassword, setNewStudentPassword] = useState('');
 
   const handleCreateStudent = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -28,7 +28,7 @@ export const SuperAdminPage: React.FC = () => {
       setShowCreateStudentModal(false);
       setNewStudentName('');
       setNewStudentEmail('');
-      setNewStudentPassword('password123');
+      setNewStudentPassword('');
       loadUsers();
     } catch (err: any) {
       alert(err.message || 'Erro ao cadastrar aluno');
@@ -629,6 +629,8 @@ export const SuperAdminPage: React.FC = () => {
                   type="text"
                   value={newStudentPassword}
                   onChange={(e) => setNewStudentPassword(e.target.value)}
+                  minLength={6}
+                  placeholder="Mínimo 6 caracteres"
                   required
                 />
               </div>
