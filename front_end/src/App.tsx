@@ -11,21 +11,23 @@ import { MyStudentsPage } from './pages/MyStudentsPage/MyStudentsPage';
 import { AdminPanel } from './components/AdminPanel/AdminPanel';
 import { SuperAdminPage } from './pages/SuperAdminPage/SuperAdminPage';
 import { ChangePasswordModal, ResetPasswordModal } from './components/PasswordModals/PasswordModals';
-import { LegalPage } from './pages/LegalPage/LegalPage';
+import { Footer } from './components/Footer/Footer';
+import { TermsAcceptModal, TermsCheckbox } from './components/TermsAcceptModal/TermsAcceptModal';
+import { PrivacyPage, TermsPage } from './pages/LegalPage/LegalPage';
 
-const footerLinkStyle: React.CSSProperties = {
-  background: 'none',
-  border: 'none',
-  padding: 0,
-  color: 'inherit',
-  font: 'inherit',
-  textDecoration: 'underline',
-  cursor: 'pointer',
-};
+// Páginas públicas com endereço próprio (abrem sem login)
+const legalPage = window.location.pathname.replace(/\/+$/, '');
+const isLegalPage = legalPage === '/termos' || legalPage === '/privacidade';
 
 export function App() {
   const [currentTab, setCurrentTab] = useState('vitrine'); // vitrine, meus-cursos, player, admin, superadmin
-  const [currentUser, setCurrentUser] = useState<{ id: string; name: string; email: string; role: 'ALUNO' | 'ADMIN' | 'SUPERADMIN' } | null>(null);
+  const [currentUser, setCurrentUser] = useState<{
+    id: string;
+    name: string;
+    email: string;
+    role: 'ALUNO' | 'ADMIN' | 'SUPERADMIN';
+    termsAccepted?: boolean;
+  } | null>(null);
 
   // States
   const [courses, setCourses] = useState<any[]>([]);
@@ -38,9 +40,9 @@ export function App() {
   const [loginModalOpen, setLoginModalOpen] = useState(false);
   const [authMode, setAuthMode] = useState<'login' | 'register' | 'forgot'>('login');
   const [registerName, setRegisterName] = useState('');
-  const [acceptTerms, setAcceptTerms] = useState(false);
   const [loginEmail, setLoginEmail] = useState('');
   const [loginPassword, setLoginPassword] = useState('');
+  const [acceptedTerms, setAcceptedTerms] = useState(false);
 
   // Senha: link de redefinição (?reset=...) e troca pelo aluno logado
   const [resetToken, setResetToken] = useState(() => new URLSearchParams(window.location.search).get('reset'));
@@ -91,7 +93,7 @@ export function App() {
     try {
       const data =
         authMode === 'register'
-          ? await api.register(registerName, loginEmail, loginPassword, acceptTerms)
+          ? await api.register(registerName, loginEmail, loginPassword, acceptedTerms)
           : await api.login(loginEmail, loginPassword);
       setCurrentUser(data.user);
       localStorage.setItem('c89_token', data.token);
@@ -148,71 +150,84 @@ export function App() {
     }
   };
 
+  const handleLogout = () => {
+    api.logout().catch(() => {});
+    localStorage.removeItem('c89_token');
+    setMyCourses([]);
+    setCurrentUser(null);
+    setCurrentTab('vitrine');
+  };
+
+  const goToTab = (tab: string) => {
+    // Nas páginas de termos o menu volta para o site principal
+    if (isLegalPage) {
+      window.location.href = '/';
+      return;
+    }
+    setCurrentTab(tab);
+  };
+
   return (
     <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
       <Header
         currentTab={currentTab}
-        setCurrentTab={setCurrentTab}
+        setCurrentTab={goToTab}
         currentUser={currentUser}
-        onLogout={() => {
-          api.logout().catch(() => {});
-          localStorage.removeItem('c89_token');
-          setMyCourses([]);
-          setCurrentUser(null);
-          setCurrentTab('vitrine');
-        }}
+        onLogout={handleLogout}
         onChangePassword={() => setChangePasswordOpen(true)}
         onOpenLogin={() => setLoginModalOpen(true)}
       />
 
       <main style={{ flex: 1, padding: '2rem', maxWidth: '1280px', width: '100%', margin: '0 auto' }}>
-        {currentTab === 'vitrine' && (
-          <VitrinePage
-            courses={courses}
-            currentUser={currentUser}
-            onOpenLogin={() => setLoginModalOpen(true)}
-            onOpenPlayer={(id) => handleOpenPlayer(id)}
-            onBuyCourse={(course) => {
-              if (!currentUser) return setLoginModalOpen(true);
-              setSelectedCourseForBuy(course);
-            }}
-          />
+        {legalPage === '/termos' ? (
+          <TermsPage />
+        ) : legalPage === '/privacidade' ? (
+          <PrivacyPage />
+        ) : (
+          <>
+            {currentTab === 'vitrine' && (
+              <VitrinePage
+                courses={courses}
+                currentUser={currentUser}
+                onOpenLogin={() => setLoginModalOpen(true)}
+                onOpenPlayer={(id) => handleOpenPlayer(id)}
+                onBuyCourse={(course) => {
+                  if (!currentUser) return setLoginModalOpen(true);
+                  setSelectedCourseForBuy(course);
+                }}
+              />
+            )}
+
+            {currentTab === 'meus-cursos' && (
+              <MyCoursesPage
+                myCourses={myCourses}
+                onOpenPlayer={(id) => handleOpenPlayer(id)}
+                onGoToVitrine={() => setCurrentTab('vitrine')}
+              />
+            )}
+
+            {currentTab === 'meus-alunos' && (currentUser?.role === 'ADMIN' || currentUser?.role === 'SUPERADMIN') && (
+              <MyStudentsPage />
+            )}
+
+            {currentTab === 'player' && activeCourseDetails && (
+              <ClassroomPage
+                courseDetails={activeCourseDetails}
+                activeLesson={activeLesson}
+                onBackToMyCourses={() => setCurrentTab('meus-cursos')}
+                onSelectLesson={(lesson) => setActiveLesson(lesson)}
+                onToggleLessonProgress={(lessonId) => handleToggleLessonProgress(lessonId)}
+              />
+            )}
+
+            {currentTab === 'admin' && (currentUser?.role === 'ADMIN' || currentUser?.role === 'SUPERADMIN') && <AdminPanel />}
+
+            {currentTab === 'superadmin' && currentUser?.role === 'SUPERADMIN' && <SuperAdminPage />}
+          </>
         )}
-
-        {currentTab === 'meus-cursos' && (
-          <MyCoursesPage
-            myCourses={myCourses}
-            onOpenPlayer={(id) => handleOpenPlayer(id)}
-            onGoToVitrine={() => setCurrentTab('vitrine')}
-          />
-        )}
-
-        {currentTab === 'meus-alunos' && (currentUser?.role === 'ADMIN' || currentUser?.role === 'SUPERADMIN') && (
-          <MyStudentsPage />
-        )}
-
-        {currentTab === 'player' && activeCourseDetails && (
-          <ClassroomPage
-            courseDetails={activeCourseDetails}
-            activeLesson={activeLesson}
-            onBackToMyCourses={() => setCurrentTab('meus-cursos')}
-            onSelectLesson={(lesson) => setActiveLesson(lesson)}
-            onToggleLessonProgress={(lessonId) => handleToggleLessonProgress(lessonId)}
-          />
-        )}
-
-        {currentTab === 'admin' && (currentUser?.role === 'ADMIN' || currentUser?.role === 'SUPERADMIN') && <AdminPanel />}
-
-        {currentTab === 'superadmin' && currentUser?.role === 'SUPERADMIN' && <SuperAdminPage />}
-
-        {(currentTab === 'termos' || currentTab === 'privacidade') && <LegalPage doc={currentTab} />}
       </main>
 
-      <footer style={{ padding: '1.5rem 2rem', textAlign: 'center', fontSize: '0.8rem', color: '#94A3B8', borderTop: '1px solid rgba(255,255,255,0.06)' }}>
-        CLUBE 89 · Porteirão, GO ·{' '}
-        <button style={footerLinkStyle} onClick={() => { setCurrentTab('termos'); window.scrollTo(0, 0); }}>Termos de Uso</button> ·{' '}
-        <button style={footerLinkStyle} onClick={() => { setCurrentTab('privacidade'); window.scrollTo(0, 0); }}>Política de Privacidade</button>
-      </footer>
+      <Footer />
 
       {selectedCourseForBuy && currentUser && (
         <CheckoutModal
@@ -303,17 +318,7 @@ export function App() {
                   required
                 />
               </div>
-              {authMode === 'register' && (
-                <label style={{ display: 'flex', gap: '0.5rem', alignItems: 'flex-start', fontSize: '0.8rem', color: '#CBD5E1', textAlign: 'left' }}>
-                  <input type="checkbox" checked={acceptTerms} onChange={(e) => setAcceptTerms(e.target.checked)} required style={{ marginTop: '2px' }} />
-                  <span>
-                    Li e aceito os{' '}
-                    <a href="#" onClick={(e) => { e.preventDefault(); setLoginModalOpen(false); setCurrentTab('termos'); }} style={{ color: '#38BDF8' }}>Termos de Uso</a>{' '}
-                    e a{' '}
-                    <a href="#" onClick={(e) => { e.preventDefault(); setLoginModalOpen(false); setCurrentTab('privacidade'); }} style={{ color: '#38BDF8' }}>Política de Privacidade</a>.
-                  </span>
-                </label>
-              )}
+              {authMode === 'register' && <TermsCheckbox checked={acceptedTerms} onChange={setAcceptedTerms} />}
               <button className="c89-btn-submit" type="submit" style={{ marginTop: '0.5rem' }}>
                 {authMode === 'register' ? 'Criar conta' : 'Entrar'}
               </button>
@@ -362,6 +367,10 @@ export function App() {
       )}
 
       {changePasswordOpen && currentUser && <ChangePasswordModal onClose={() => setChangePasswordOpen(false)} />}
+
+      {currentUser?.role === 'ALUNO' && currentUser.termsAccepted === false && !isLegalPage && (
+        <TermsAcceptModal onAccepted={() => setCurrentUser({ ...currentUser, termsAccepted: true })} onLogout={handleLogout} />
+      )}
     </div>
   );
 }

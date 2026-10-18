@@ -15,9 +15,9 @@ export async function login(req: Request, res: Response) {
 
 export async function register(req: Request, res: Response) {
   try {
-    const { name, email, password, acceptTerms } = req.body;
+    const { name, email, password, acceptedTerms } = req.body;
     const deviceInfo = req.headers['user-agent'] as string;
-    const result = await authService.registerUser(name, email, password, deviceInfo, acceptTerms === true);
+    const result = await authService.registerUser(name, email, password, acceptedTerms, deviceInfo);
     return res.status(201).json(result);
   } catch (error: any) {
     return res.status(400).json({ error: error.message || 'Erro ao cadastrar usuário' });
@@ -39,6 +39,15 @@ export async function logout(req: Request, res: Response) {
     return res.json({ message: 'Sessão encerrada' });
   } catch (error: any) {
     return res.status(500).json({ error: error.message || 'Erro ao sair' });
+  }
+}
+
+export async function acceptTerms(req: Request, res: Response) {
+  try {
+    await authService.acceptTerms(req.user!.id);
+    return res.json({ message: 'Termos aceitos' });
+  } catch (error: any) {
+    return res.status(500).json({ error: error.message || 'Erro ao registrar o aceite' });
   }
 }
 

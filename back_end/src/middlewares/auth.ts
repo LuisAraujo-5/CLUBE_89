@@ -1,7 +1,8 @@
 import { Request, Response, NextFunction } from 'express';
 import { prisma } from '../lib/prisma';
+import { hasAcceptedCurrentTerms } from '../lib/terms';
 
-export type AuthUser = { id: string; name: string; email: string; role: 'ALUNO' | 'ADMIN' | 'SUPERADMIN' };
+export type AuthUser = { id: string; name: string; email: string; role: 'ALUNO' | 'ADMIN' | 'SUPERADMIN'; termsAccepted: boolean };
 
 declare global {
   namespace Express {
@@ -26,7 +27,7 @@ export async function identifyUser(req: Request, _res: Response, next: NextFunct
       const session = await prisma.session.findUnique({ where: { token }, include: { user: true } });
       if (session && session.isActive) {
         const { id, name, email, role } = session.user;
-        req.user = { id, name, email, role };
+        req.user = { id, name, email, role, termsAccepted: hasAcceptedCurrentTerms(session.user) };
         req.token = token;
       }
     }

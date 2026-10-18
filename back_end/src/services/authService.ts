@@ -1,6 +1,7 @@
 import { prisma } from '../lib/prisma';
 import crypto from 'crypto';
 import { hashPassword, isHashed, verifyPassword } from '../lib/password';
+import { CURRENT_TERMS_VERSION, hasAcceptedCurrentTerms } from '../lib/terms';
 
 async function updateActivityAndLog(userId: string, deviceInfo?: string, ipAddress?: string) {
   await prisma.accessLog.create({
@@ -94,6 +95,7 @@ export async function loginUser(email: string, password: string, deviceInfo?: st
       name: user.name,
       email: user.email,
       role: user.role,
+      termsAccepted: hasAcceptedCurrentTerms(user),
       activity: {
         currentStreak: activity.currentStreak,
         longestStreak: activity.longestStreak,
@@ -103,11 +105,11 @@ export async function loginUser(email: string, password: string, deviceInfo?: st
   };
 }
 
-export async function registerUser(name: string, email: string, password: string, deviceInfo?: string, acceptTerms = false) {
+export async function registerUser(name: string, email: string, password: string, acceptedTerms: boolean, deviceInfo?: string) {
   if (!name || !email || !password) {
     throw new Error('Preencha todos os campos obrigatórios');
   }
-  if (!acceptTerms) {
+  if (acceptedTerms !== true) {
     throw new Error('É preciso aceitar os Termos de Uso e a Política de Privacidade');
   }
   if (password.length < 6) {
@@ -127,6 +129,7 @@ export async function registerUser(name: string, email: string, password: string
       password: hashPassword(password),
       role: 'ALUNO',
       termsAcceptedAt: new Date(),
+      termsVersion: CURRENT_TERMS_VERSION,
     },
   });
 
@@ -147,8 +150,17 @@ export async function registerUser(name: string, email: string, password: string
       name: user.name,
       email: user.email,
       role: user.role,
+      termsAccepted: true,
     },
   };
+}
+
+// Aceite feito depois do cadastro: alunos criados pela academia e termos que mudaram de versão
+export async function acceptTerms(userId: string) {
+  await prisma.user.update({
+    where: { id: userId },
+    data: { termsAcceptedAt: new Date(), termsVersion: CURRENT_TERMS_VERSION },
+  });
 }
 
 export async function getUserProfileByToken(token: string) {
