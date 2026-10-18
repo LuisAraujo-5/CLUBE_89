@@ -103,9 +103,12 @@ export async function loginUser(email: string, password: string, deviceInfo?: st
   };
 }
 
-export async function registerUser(name: string, email: string, password: string, deviceInfo?: string) {
+export async function registerUser(name: string, email: string, password: string, deviceInfo?: string, acceptTerms = false) {
   if (!name || !email || !password) {
     throw new Error('Preencha todos os campos obrigatórios');
+  }
+  if (!acceptTerms) {
+    throw new Error('É preciso aceitar os Termos de Uso e a Política de Privacidade');
   }
   if (password.length < 6) {
     throw new Error('A senha deve ter pelo menos 6 caracteres');
@@ -123,6 +126,7 @@ export async function registerUser(name: string, email: string, password: string
       email,
       password: hashPassword(password),
       role: 'ALUNO',
+      termsAcceptedAt: new Date(),
     },
   });
 

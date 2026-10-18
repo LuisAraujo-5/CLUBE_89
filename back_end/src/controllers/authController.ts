@@ -15,9 +15,9 @@ export async function login(req: Request, res: Response) {
 
 export async function register(req: Request, res: Response) {
   try {
-    const { name, email, password } = req.body;
+    const { name, email, password, acceptTerms } = req.body;
     const deviceInfo = req.headers['user-agent'] as string;
-    const result = await authService.registerUser(name, email, password, deviceInfo);
+    const result = await authService.registerUser(name, email, password, deviceInfo, acceptTerms === true);
     return res.status(201).json(result);
   } catch (error: any) {
     return res.status(400).json({ error: error.message || 'Erro ao cadastrar usuário' });

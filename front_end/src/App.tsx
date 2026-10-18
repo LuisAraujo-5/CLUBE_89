@@ -11,6 +11,7 @@ import { MyStudentsPage } from './pages/MyStudentsPage/MyStudentsPage';
 import { AdminPanel } from './components/AdminPanel/AdminPanel';
 import { SuperAdminPage } from './pages/SuperAdminPage/SuperAdminPage';
 import { ChangePasswordModal, ResetPasswordModal } from './components/PasswordModals/PasswordModals';
+import { LegalPage } from './pages/LegalPage/LegalPage';
 
 export function App() {
   const [currentTab, setCurrentTab] = useState('vitrine'); // vitrine, meus-cursos, player, admin, superadmin
@@ -27,6 +28,7 @@ export function App() {
   const [loginModalOpen, setLoginModalOpen] = useState(false);
   const [authMode, setAuthMode] = useState<'login' | 'register' | 'forgot'>('login');
   const [registerName, setRegisterName] = useState('');
+  const [acceptTerms, setAcceptTerms] = useState(false);
   const [loginEmail, setLoginEmail] = useState('');
   const [loginPassword, setLoginPassword] = useState('');
 
@@ -79,7 +81,7 @@ export function App() {
     try {
       const data =
         authMode === 'register'
-          ? await api.register(registerName, loginEmail, loginPassword)
+          ? await api.register(registerName, loginEmail, loginPassword, acceptTerms)
           : await api.login(loginEmail, loginPassword);
       setCurrentUser(data.user);
       localStorage.setItem('c89_token', data.token);
@@ -192,7 +194,15 @@ export function App() {
         {currentTab === 'admin' && (currentUser?.role === 'ADMIN' || currentUser?.role === 'SUPERADMIN') && <AdminPanel />}
 
         {currentTab === 'superadmin' && currentUser?.role === 'SUPERADMIN' && <SuperAdminPage />}
+
+        {(currentTab === 'termos' || currentTab === 'privacidade') && <LegalPage doc={currentTab} />}
       </main>
+
+      <footer style={{ padding: '1.5rem 2rem', textAlign: 'center', fontSize: '0.8rem', color: '#94A3B8', borderTop: '1px solid rgba(255,255,255,0.06)' }}>
+        CLUBE 89 · Porteirão, GO ·{' '}
+        <button className="c89-link-btn" onClick={() => { setCurrentTab('termos'); window.scrollTo(0, 0); }}>Termos de Uso</button> ·{' '}
+        <button className="c89-link-btn" onClick={() => { setCurrentTab('privacidade'); window.scrollTo(0, 0); }}>Política de Privacidade</button>
+      </footer>
 
       {selectedCourseForBuy && currentUser && (
         <CheckoutModal
@@ -283,6 +293,17 @@ export function App() {
                   required
                 />
               </div>
+              {authMode === 'register' && (
+                <label style={{ display: 'flex', gap: '0.5rem', alignItems: 'flex-start', fontSize: '0.8rem', color: '#CBD5E1', textAlign: 'left' }}>
+                  <input type="checkbox" checked={acceptTerms} onChange={(e) => setAcceptTerms(e.target.checked)} required style={{ marginTop: '2px' }} />
+                  <span>
+                    Li e aceito os{' '}
+                    <a href="#" onClick={(e) => { e.preventDefault(); setLoginModalOpen(false); setCurrentTab('termos'); }} style={{ color: '#38BDF8' }}>Termos de Uso</a>{' '}
+                    e a{' '}
+                    <a href="#" onClick={(e) => { e.preventDefault(); setLoginModalOpen(false); setCurrentTab('privacidade'); }} style={{ color: '#38BDF8' }}>Política de Privacidade</a>.
+                  </span>
+                </label>
+              )}
               <button className="c89-btn-submit" type="submit" style={{ marginTop: '0.5rem' }}>
                 {authMode === 'register' ? 'Criar conta' : 'Entrar'}
               </button>

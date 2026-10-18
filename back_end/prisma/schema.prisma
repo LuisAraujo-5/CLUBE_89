@@ -31,6 +31,7 @@ model User {
   email                 String                 @unique
   password              String
   role                  Role                   @default(ALUNO)
+  termsAcceptedAt       DateTime?
   createdAt             DateTime               @default(now())
   updatedAt             DateTime               @updatedAt
   sessions              Session[]

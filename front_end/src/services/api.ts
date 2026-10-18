@@ -28,7 +28,8 @@ export async function fetchApi<T = any>(endpoint: string, options: RequestInit =
 export const api = {
   // Auth
   login: (email: string, password: string) => fetchApi('/auth/login', { method: 'POST', body: JSON.stringify({ email, password }) }),
-  register: (name: string, email: string, password: string) => fetchApi('/auth/register', { method: 'POST', body: JSON.stringify({ name, email, password }) }),
+  register: (name: string, email: string, password: string, acceptTerms: boolean) =>
+    fetchApi('/auth/register', { method: 'POST', body: JSON.stringify({ name, email, password, acceptTerms }) }),
   logout: () => fetchApi('/auth/logout', { method: 'POST' }),
   getMe: () => fetchApi('/auth/me'),
   forgotPassword: (email: string) => fetchApi('/auth/forgot-password', { method: 'POST', body: JSON.stringify({ email }) }),
