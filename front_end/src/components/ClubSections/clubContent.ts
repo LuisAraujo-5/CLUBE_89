@@ -69,7 +69,7 @@ export const PAST_EVENTS: ClubEvent[] = [
   },
   {
     title: 'Desafio Masculino',
-    text: 'Edição do desafio só para os homens da academia, realizada em 2024, com provas de força, resistência e persistência.',
+    text: 'Desafio só para os homens da academia, já com duas edições, com provas de força, resistência e persistência.',
     url: 'https://www.instagram.com/clubee89/p/DRFYcTakRKa/',
   },
   {
