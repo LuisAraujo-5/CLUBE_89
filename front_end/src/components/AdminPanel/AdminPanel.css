@@ -5,7 +5,7 @@
 }
 
 .c89-admin-card {
-  background: rgba(21, 29, 46, 0.7);
+  background: rgba(22, 27, 30, 0.7);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 16px;
   padding: 1.5rem;
@@ -47,11 +47,11 @@
 .c89-form-group input:focus,
 .c89-form-group textarea:focus,
 .c89-form-group select:focus {
-  border-color: #6366F1;
+  border-color: #5EC4D3;
 }
 
 .c89-btn-submit {
-  background: linear-gradient(135deg, #6366F1, #4F46E5);
+  background: linear-gradient(135deg, #5EC4D3, #3FA6B6);
   color: white;
   border: none;
   padding: 0.75rem 1.25rem;

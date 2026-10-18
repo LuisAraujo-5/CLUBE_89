@@ -1,5 +1,5 @@
 .c89-header {
-  background: rgba(14, 20, 33, 0.9);
+  background: rgba(10, 13, 15, 0.78);
   backdrop-filter: blur(16px);
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   padding: 1rem 2rem;
@@ -65,9 +65,9 @@
 }
 
 .c89-nav-btn.active {
-  color: #6366F1;
-  background: rgba(99, 102, 241, 0.1);
-  border: 1px solid rgba(99, 102, 241, 0.2);
+  color: var(--accent);
+  background: rgba(94, 196, 211, 0.1);
+  box-shadow: inset 0 0 0 1px rgba(94, 196, 211, 0.2);
 }
 
 .c89-user-menu {
@@ -95,14 +95,14 @@
 }
 
 .c89-role-badge.superadmin {
-  background: rgba(99, 102, 241, 0.15);
-  color: #6366F1;
-  border: 1px solid rgba(99, 102, 241, 0.3);
+  background: rgba(94, 196, 211, 0.15);
+  color: #5EC4D3;
+  border: 1px solid rgba(94, 196, 211, 0.3);
 }
 
 .c89-login-btn {
-  background: linear-gradient(135deg, #6366F1, #4F46E5);
-  color: white;
+  background: var(--accent);
+  color: var(--on-accent);
   border: none;
   padding: 0.6rem 1.25rem;
   border-radius: 10px;
@@ -112,6 +112,35 @@
 }
 
 .c89-login-btn:hover {
+  background: var(--accent-hover);
   transform: translateY(-1px);
-  box-shadow: 0 4px 14px rgba(99, 102, 241, 0.4);
+  box-shadow: 0 4px 14px rgba(94, 196, 211, 0.4);
+}
+
+@media (max-width: 640px) {
+  .c89-header {
+    padding: 0.75rem 1rem;
+    gap: 0.5rem;
+  }
+  .c89-logo-title {
+    display: none;
+  }
+  .c89-logo-img {
+    height: 36px;
+  }
+  .c89-nav {
+    gap: 0.25rem;
+  }
+  .c89-nav-btn {
+    padding: 0.5rem 0.65rem;
+    font-size: 0.82rem;
+    white-space: nowrap;
+  }
+  .c89-user-menu {
+    gap: 0.5rem;
+  }
+  .c89-login-btn {
+    padding: 0.55rem 0.9rem;
+    white-space: nowrap;
+  }
 }

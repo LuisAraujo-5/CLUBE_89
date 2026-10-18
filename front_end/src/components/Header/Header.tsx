@@ -58,7 +58,7 @@ export const Header: React.FC<HeaderProps> = ({
               </>
             ) : (
               <>
-                <Users size={18} color="#38BDF8" />
+                <Users size={18} color="#5EC4D3" />
                 Meus Alunos
               </>
             )}
@@ -79,7 +79,7 @@ export const Header: React.FC<HeaderProps> = ({
           <button
             className={`c89-nav-btn ${currentTab === 'superadmin' ? 'active' : ''}`}
             onClick={() => setCurrentTab('superadmin')}
-            style={{ color: '#6366F1' }}
+            style={{ color: '#5EC4D3' }}
           >
             <Crown size={18} />
             Painel do Proprietário

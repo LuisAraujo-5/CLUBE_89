@@ -35,7 +35,7 @@ export const CourseCard: React.FC<CourseCardProps> = ({ course, onAccess, onBuy 
               Gratuito
             </span>
           ) : (
-            <span style={{ fontSize: '0.75rem', color: '#94A3B8' }}>Disp. para Compra</span>
+            <span style={{ fontSize: '0.75rem', color: '#94A3B8' }}>Disponível</span>
           )}
         </div>
 

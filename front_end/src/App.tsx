@@ -153,7 +153,7 @@ export function App() {
         onOpenLogin={() => setLoginModalOpen(true)}
       />
 
-      <main style={{ flex: 1, padding: '2rem', maxWidth: '1280px', width: '100%', margin: '0 auto' }}>
+      <main style={{ flex: 1, padding: 'clamp(1rem, 4vw, 2rem)', maxWidth: '1280px', width: '100%', margin: '0 auto' }}>
         {currentTab === 'vitrine' && (
           <VitrinePage
             courses={courses}
@@ -237,7 +237,7 @@ export function App() {
                 Personal Trainer
               </button>
               <button
-                style={{ flex: 1, padding: '0.5rem', fontSize: '0.725rem', borderRadius: '6px', border: '1px solid rgba(99,102,241,0.4)', background: 'rgba(99,102,241,0.15)', color: '#6366F1', fontWeight: 700, cursor: 'pointer' }}
+                style={{ flex: 1, padding: '0.5rem', fontSize: '0.725rem', borderRadius: '6px', border: '1px solid rgba(94, 196, 211,0.4)', background: 'rgba(94, 196, 211,0.15)', color: '#5EC4D3', fontWeight: 700, cursor: 'pointer' }}
                 onClick={() => {
                   setLoginEmail('superadmin@clube89.com');
                   setLoginPassword('password123');
@@ -300,7 +300,7 @@ export function App() {
 
             <button
               onClick={() => setAuthMode(authMode === 'login' ? 'register' : 'login')}
-              style={{ background: 'none', border: 'none', color: '#38BDF8', fontSize: '0.85rem', cursor: 'pointer', marginTop: '0.5rem' }}
+              style={{ background: 'none', border: 'none', color: '#5EC4D3', fontSize: '0.85rem', cursor: 'pointer', marginTop: '0.5rem' }}
             >
               {authMode === 'login' ? 'Não tem conta? Criar conta' : 'Já tenho conta. Entrar'}
             </button>

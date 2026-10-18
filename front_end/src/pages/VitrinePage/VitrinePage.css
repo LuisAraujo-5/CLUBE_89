@@ -1,241 +1,341 @@
 .c89-vitrine-container {
   display: flex;
   flex-direction: column;
-  gap: 3.5rem;
-  padding-bottom: 2rem;
+  gap: clamp(4rem, 8vw, 6.5rem);
+  padding-bottom: 3rem;
 }
 
-/* HERO SECTION - PRIMEIRA DOBRA */
+/* PRIMEIRA DOBRA */
 .c89-hero-landing {
   position: relative;
   border-radius: 20px;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
-  background: #0B0F19;
-  min-height: 480px;
+  background: var(--bg-raised);
+  min-height: min(640px, 82dvh);
   display: flex;
-  align-items: center;
-  padding: 3.5rem 2.5rem;
+  align-items: flex-end;
+  padding: clamp(2rem, 5vw, 4rem);
+  padding-bottom: clamp(2.25rem, 5.5vw, 4.5rem);
+  box-shadow: 0 30px 60px -20px rgba(4, 18, 21, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 
 .c89-hero-bg-overlay {
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  inset: 0;
   background-size: cover;
-  background-position: center;
-  z-index: 1;
-  opacity: 0.65;
+  background-position: center 30%;
+  filter: grayscale(0.35) contrast(1.05);
+  transform: scale(1.03);
+  animation: c89-hero-zoom 14s ease-out forwards;
+}
+
+@keyframes c89-hero-zoom {
+  to { transform: scale(1); }
+}
+
+.c89-hero-shade {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(120% 90% at 0% 100%, rgba(10, 13, 15, 0.97) 30%, rgba(10, 13, 15, 0.55) 70%, rgba(10, 13, 15, 0.25) 100%),
+    linear-gradient(180deg, rgba(10, 13, 15, 0) 40%, rgba(10, 13, 15, 0.85) 100%);
 }
 
 .c89-hero-content {
   position: relative;
-  z-index: 2;
-  max-width: 720px;
+  max-width: 680px;
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
+  gap: 1.4rem;
+}
+
+.c89-hero-content > * {
+  animation: c89-rise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.c89-hero-content > *:nth-child(2) { animation-delay: 0.08s; }
+.c89-hero-content > *:nth-child(3) { animation-delay: 0.16s; }
+.c89-hero-content > *:nth-child(4) { animation-delay: 0.24s; }
+.c89-hero-content > *:nth-child(5) { animation-delay: 0.32s; }
+
+@keyframes c89-rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .c89-hero-bg-overlay,
+  .c89-hero-content > * {
+    animation: none;
+  }
 }
 
 .c89-hero-badge {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  background: rgba(56, 189, 248, 0.1);
-  border: 1px solid rgba(56, 189, 248, 0.25);
-  padding: 0.4rem 0.85rem;
-  border-radius: 30px;
-  font-size: 0.75rem;
-  font-weight: 800;
-  color: #38BDF8;
-  letter-spacing: 0.04em;
+  gap: 0.6rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   width: fit-content;
 }
 
+.c89-hero-badge::before {
+  content: '';
+  width: 28px;
+  height: 2px;
+  background: var(--accent);
+}
+
 .c89-hero-headline {
-  font-size: 2.5rem;
-  font-weight: 900;
-  line-height: 1.15;
+  font-family: var(--font-display);
+  font-size: clamp(2.75rem, 7vw, 5.25rem);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
   color: #FFFFFF;
-  letter-spacing: -0.02em;
 }
 
 .c89-highlight-cyan {
-  color: #38BDF8;
+  color: var(--accent);
 }
 
 .c89-hero-subheadline {
-  font-size: 1.05rem;
-  line-height: 1.6;
-  color: #CBD5E1;
+  font-size: 1.08rem;
+  line-height: 1.65;
+  color: var(--text-muted);
+  max-width: 54ch;
 }
 
 .c89-hero-subheadline strong {
-  color: #F8FAFC;
+  color: var(--text-main);
+  font-weight: 600;
 }
 
 .c89-hero-cta-group {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: 0.75rem;
   flex-wrap: wrap;
-  margin-top: 0.5rem;
+  margin-top: 0.25rem;
 }
 
 .c89-btn-cta-cyan {
-  background: linear-gradient(135deg, #38BDF8, #0284C7);
-  color: #FFFFFF;
-  font-weight: 800;
-  font-size: 0.95rem;
-  padding: 0.9rem 1.75rem;
-  border-radius: 12px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 700;
+  font-size: 1rem;
+  padding: 1rem 1.6rem;
+  border-radius: 10px;
   border: none;
   cursor: pointer;
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: 0.6rem;
-  box-shadow: 0 4px 14px rgba(56, 189, 248, 0.25);
-  transition: all 0.2s ease;
-  letter-spacing: 0.02em;
+  box-shadow: 0 10px 28px -10px rgba(94, 196, 211, 0.65);
+  transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.c89-btn-cta-cyan svg {
+  transition: transform 0.2s ease;
 }
 
 .c89-btn-cta-cyan:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(56, 189, 248, 0.35);
-  background: linear-gradient(135deg, #0284C7, #0369A1);
+  background: var(--accent-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 14px 32px -10px rgba(94, 196, 211, 0.75);
+}
+
+.c89-btn-cta-cyan:hover svg {
+  transform: translateX(3px);
 }
 
 .c89-btn-secondary-dark {
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  color: #F8FAFC;
-  font-weight: 700;
-  font-size: 0.9rem;
-  padding: 0.85rem 1.4rem;
-  border-radius: 12px;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: var(--text-main);
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 0.95rem 1.4rem;
+  border-radius: 10px;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: background 0.2s ease, border-color 0.2s ease;
 }
 
 .c89-btn-secondary-dark:hover {
-  background: rgba(255, 255, 255, 0.12);
-  border-color: rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.35);
 }
 
 .c89-hero-trust-bar {
+  list-style: none;
   display: flex;
   align-items: center;
-  gap: 1.5rem;
+  gap: 0.5rem 1.5rem;
   flex-wrap: wrap;
-  margin-top: 0.75rem;
-  padding-top: 1.25rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  margin-top: 0.5rem;
 }
 
 .c89-trust-item {
   display: flex;
   align-items: center;
   gap: 0.4rem;
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: #94A3B8;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-muted);
 }
 
-/* SEÇÃO DE BENEFÍCIOS */
-.c89-benefits-section {
+.c89-trust-item svg {
+  color: var(--accent);
+}
+
+/* TÍTULOS DE SEÇÃO */
+.c89-section-header {
   display: flex;
   flex-direction: column;
-  gap: 2rem;
-}
-
-.c89-section-header {
-  text-align: center;
+  gap: 0.6rem;
+  max-width: 640px;
 }
 
 .c89-section-subtitle {
-  font-size: 0.75rem;
-  font-weight: 800;
-  color: #38BDF8;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--accent);
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 
 .c89-section-title {
-  font-size: 1.85rem;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4.2vw, 3rem);
   font-weight: 800;
+  line-height: 1;
+  text-transform: uppercase;
   color: #FFFFFF;
-  margin-top: 0.3rem;
 }
 
-.c89-benefits-grid {
+.c89-section-lead {
+  color: var(--text-muted);
+  font-size: 1rem;
+  line-height: 1.65;
+  max-width: 56ch;
+}
+
+/* DIFERENCIAIS: título à esquerda, lista numerada à direita */
+.c89-benefits-section {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 1.5rem;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: start;
 }
 
-.c89-benefit-card {
-  background: rgba(21, 29, 46, 0.6);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 16px;
-  padding: 1.75rem;
+.c89-benefits-intro {
   display: flex;
   flex-direction: column;
-  gap: 0.85rem;
-  transition: transform 0.2s ease, border-color 0.2s ease;
+  gap: 0.75rem;
+  position: sticky;
+  top: 6rem;
 }
 
-.c89-benefit-card:hover {
-  transform: translateY(-4px);
-  border-color: rgba(99, 102, 241, 0.3);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
-}
-
-.c89-benefit-icon-box {
-  width: 52px;
-  height: 52px;
-  border-radius: 14px;
-  background: rgba(15, 23, 42, 0.8);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+.c89-benefits-list {
+  list-style: none;
   display: flex;
-  align-items: center;
-  justify-content: center;
+  flex-direction: column;
 }
 
-.c89-benefit-card h3 {
-  font-size: 1.15rem;
-  font-weight: 800;
-  color: #F8FAFC;
+.c89-benefit-row {
+  display: grid;
+  grid-template-columns: 4.5rem 1fr;
+  gap: 1rem;
+  padding: 1.75rem 0;
+  border-top: 1px solid var(--border-color);
+  transition: border-color 0.25s ease;
 }
 
-.c89-benefit-card p {
-  font-size: 0.9rem;
-  line-height: 1.55;
-  color: #94A3B8;
+.c89-benefit-row:last-child {
+  border-bottom: 1px solid var(--border-color);
 }
 
-/* SEÇÃO VITRINE DE MINICURSOS */
+.c89-benefit-row:hover {
+  border-top-color: rgba(94, 196, 211, 0.5);
+}
+
+.c89-benefit-num {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(94, 196, 211, 0.7);
+  font-variant-numeric: tabular-nums;
+  transition: color 0.25s ease;
+}
+
+.c89-benefit-row:hover .c89-benefit-num {
+  color: var(--accent);
+}
+
+.c89-benefit-row h3 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--text-main);
+  margin-bottom: 0.4rem;
+}
+
+.c89-benefit-row p {
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--text-muted);
+  max-width: 58ch;
+}
+
+/* VITRINE DE MINICURSOS */
 .c89-courses-section {
   display: flex;
   flex-direction: column;
-  gap: 2rem;
+  gap: 2.25rem;
 }
 
 .c89-vitrine-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
   gap: 1.5rem;
 }
 
-@media (max-width: 768px) {
-  .c89-hero-landing {
-    padding: 2rem 1.5rem;
+.c89-empty-state {
+  padding: 3rem 1.5rem;
+  border: 1px dashed var(--border-color);
+  border-radius: 14px;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+@media (max-width: 860px) {
+  .c89-benefits-section {
+    grid-template-columns: 1fr;
   }
-  .c89-hero-headline {
-    font-size: 1.85rem;
+  .c89-benefits-intro {
+    position: static;
   }
 }
 
+@media (max-width: 560px) {
+  .c89-hero-landing {
+    border-radius: 16px;
+    min-height: 0;
+    padding: 9rem 1.25rem 2rem;
+  }
+  .c89-benefit-row {
+    grid-template-columns: 3.25rem 1fr;
+  }
+  .c89-benefit-num {
+    font-size: 2rem;
+  }
+  .c89-btn-cta-cyan,
+  .c89-btn-secondary-dark {
+    width: 100%;
+    justify-content: center;
+  }
+}

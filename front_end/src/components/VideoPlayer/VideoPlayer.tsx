@@ -62,7 +62,7 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({ youtubeVideoId, title 
 
       <div className="c89-player-overlay-bar">
         <div className="c89-player-protection-overlay">
-          <ShieldAlert size={12} color="#6366F1" />
+          <ShieldAlert size={12} color="#5EC4D3" />
           CLUBE 89 Player Protegido
         </div>
 
@@ -76,9 +76,9 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({ youtubeVideoId, title 
             {isMuted || volume === 0 ? (
               <VolumeX size={15} color="#F87171" />
             ) : volume < 50 ? (
-              <Volume1 size={15} color="#38BDF8" />
+              <Volume1 size={15} color="#5EC4D3" />
             ) : (
-              <Volume2 size={15} color="#38BDF8" />
+              <Volume2 size={15} color="#5EC4D3" />
             )}
           </button>
 

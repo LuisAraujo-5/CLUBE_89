@@ -74,8 +74,8 @@ export const MyStudentsPage: React.FC = () => {
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '1rem' }}>
         <div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px' }}>
-            <Users color="#38BDF8" size={20} />
-            <span style={{ fontSize: '0.8rem', fontWeight: 700, color: '#38BDF8', textTransform: 'uppercase' }}>
+            <Users color="#5EC4D3" size={20} />
+            <span style={{ fontSize: '0.8rem', fontWeight: 700, color: '#5EC4D3', textTransform: 'uppercase' }}>
               Painel de Gestão dos Alunos
             </span>
           </div>
@@ -149,7 +149,7 @@ export const MyStudentsPage: React.FC = () => {
                       <div style={{ fontSize: '0.775rem', color: '#94A3B8' }}>{s.email}</div>
                     </td>
                     <td>{new Date(s.createdAt).toLocaleDateString('pt-BR')}</td>
-                    <td><strong style={{ color: '#38BDF8' }}>{s.coursesOwned}</strong> curso(s)</td>
+                    <td><strong style={{ color: '#5EC4D3' }}>{s.coursesOwned}</strong> curso(s)</td>
                     <td>{s.activeSessions} dispositivo(s)</td>
                     <td>
                       <div style={{ display: 'flex', gap: '0.4rem', alignItems: 'center' }}>
@@ -197,9 +197,9 @@ export const MyStudentsPage: React.FC = () => {
                 <div style={{ fontSize: '1.6rem', fontWeight: 800, color: '#10B981' }}>{engagementMetrics.activeCount}</div>
               </div>
 
-              <div style={{ background: 'rgba(56, 189, 248, 0.1)', border: '1px solid rgba(56, 189, 248, 0.3)', padding: '1rem', borderRadius: '12px' }}>
-                <div style={{ fontSize: '0.8rem', color: '#38BDF8', fontWeight: 700 }}>Moderados (≤7d)</div>
-                <div style={{ fontSize: '1.6rem', fontWeight: 800, color: '#38BDF8' }}>{engagementMetrics.moderateCount}</div>
+              <div style={{ background: 'rgba(94, 196, 211, 0.1)', border: '1px solid rgba(94, 196, 211, 0.3)', padding: '1rem', borderRadius: '12px' }}>
+                <div style={{ fontSize: '0.8rem', color: '#5EC4D3', fontWeight: 700 }}>Moderados (≤7d)</div>
+                <div style={{ fontSize: '1.6rem', fontWeight: 800, color: '#5EC4D3' }}>{engagementMetrics.moderateCount}</div>
               </div>
 
               <div style={{ background: 'rgba(251, 146, 60, 0.1)', border: '1px solid rgba(251, 146, 60, 0.3)', padding: '1rem', borderRadius: '12px' }}>
@@ -254,7 +254,7 @@ export const MyStudentsPage: React.FC = () => {
                       </span>
                     </td>
                     <td>
-                      <strong>{s.coursesEnrolled}</strong> curso(s) / <strong style={{ color: '#38BDF8' }}>{s.lessonsCompleted}</strong> aula(s)
+                      <strong>{s.coursesEnrolled}</strong> curso(s) / <strong style={{ color: '#5EC4D3' }}>{s.lessonsCompleted}</strong> aula(s)
                     </td>
                     <td>
                       <span className={`badge ${s.status === 'ABANDONED' ? 'badge-pending' : 'badge-active'}`}>
@@ -275,9 +275,9 @@ export const MyStudentsPage: React.FC = () => {
                         <a
                           href={`mailto:${s.email}?subject=Sentimos%20sua%20falta%20no%20Clube%2089!&body=Ol%C3%A1%20${encodeURIComponent(s.name)},%20notamos%20que%20voc%C3%AA%20est%C3%A1%20h%C3%A1%20alguns%20dias%20sem%20treinar.`}
                           style={{
-                            background: 'rgba(99, 102, 241, 0.2)',
-                            color: '#818CF8',
-                            border: '1px solid rgba(99, 102, 241, 0.4)',
+                            background: 'rgba(94, 196, 211, 0.2)',
+                            color: '#8FD6E1',
+                            border: '1px solid rgba(94, 196, 211, 0.4)',
                             padding: '0.3rem 0.6rem',
                             borderRadius: '6px',
                             fontSize: '0.75rem',

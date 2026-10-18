@@ -87,7 +87,7 @@ export const AdminPanel: React.FC = () => {
       {/* Cabeçalho do Personal Trainer */}
       <div className="c89-admin-card" style={{ marginBottom: '1.5rem' }}>
         <h2 style={{ fontSize: '1.35rem', fontWeight: 800, marginBottom: '0.4rem', display: 'flex', alignItems: 'center', gap: '8px' }}>
-          <BookOpen color="#6366F1" /> Painel de Gestão do Personal Trainer
+          <BookOpen color="#5EC4D3" /> Painel de Gestão do Personal Trainer
         </h2>
         <p style={{ fontSize: '0.85rem', color: '#94A3B8' }}>
           Organize módulos de treino, cadastre aulas com vídeos do YouTube e libere cortesias de acesso para seus alunos.
@@ -98,7 +98,7 @@ export const AdminPanel: React.FC = () => {
         {/* Cadastrar Novo Curso */}
         <div className="c89-admin-card">
           <h3 style={{ fontSize: '1.1rem', fontWeight: 800, marginBottom: '1rem', display: 'flex', alignItems: 'center', gap: '6px' }}>
-            <BookOpen color="#6366F1" size={18} /> Cadastrar Novo Curso
+            <BookOpen color="#5EC4D3" size={18} /> Cadastrar Novo Curso
           </h3>
           <form onSubmit={handleCreateCourse}>
             <div className="c89-form-group">
@@ -147,7 +147,7 @@ export const AdminPanel: React.FC = () => {
         {/* Cadastrar Aula (Regra #14 - YouTube) */}
         <div className="c89-admin-card">
           <h3 style={{ fontSize: '1.1rem', fontWeight: 800, marginBottom: '1rem', display: 'flex', alignItems: 'center', gap: '6px' }}>
-            <Video color="#38BDF8" size={18} /> Cadastrar Aula (URL do YouTube)
+            <Video color="#5EC4D3" size={18} /> Cadastrar Aula (URL do YouTube)
           </h3>
           <form onSubmit={handleCreateLesson}>
             <div className="c89-form-group">
