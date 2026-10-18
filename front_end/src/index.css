@@ -1,22 +1,28 @@
 :root {
-  --bg-dark: #090D16;
-  --bg-card: rgba(21, 29, 46, 0.7);
-  --bg-card-hover: rgba(30, 41, 64, 0.85);
+  --bg-dark: #0A0D0F;
+  --bg-raised: #111618;
+  --bg-card: rgba(22, 27, 30, 0.7);
+  --bg-card-hover: rgba(32, 39, 43, 0.85);
   --border-color: rgba(255, 255, 255, 0.08);
-  
-  --primary: #6366F1;
-  --primary-hover: #4F46E5;
-  --primary-glow: rgba(99, 102, 241, 0.35);
-  
-  --accent-orange: #FF5E36;
-  --accent-cyan: #38BDF8;
-  --accent-green: #10B981;
-  
-  --text-main: #F8FAFC;
-  --text-muted: #94A3B8;
-  --text-dim: #64748B;
 
-  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  /* Cor-chave única: azul Tiffany */
+  --accent: #81D8D0;
+  --accent-hover: #9FE3DC;
+  --on-accent: #062226;
+  --primary: var(--accent);
+  --primary-hover: #5FC4BB;
+  --primary-glow: rgba(129, 216, 208, 0.35);
+
+  --accent-orange: #81D8D0;
+  --accent-cyan: var(--accent);
+  --accent-green: #81D8D0;
+
+  --text-main: #F2F5F6;
+  --text-muted: #9AA6AC;
+  --text-dim: #7E8B91;
+
+  --font-sans: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Barlow Condensed', 'Geist', sans-serif;
   --radius-lg: 16px;
   --radius-md: 12px;
   --radius-sm: 8px;
@@ -28,15 +34,58 @@
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   font-family: var(--font-sans);
   background-color: var(--bg-dark);
+  background-image: radial-gradient(70% 50% at 85% -10%, rgba(129, 216, 208, 0.08), transparent 70%);
+  background-attachment: fixed;
   color: var(--text-main);
-  min-height: 100vh;
+  min-height: 100dvh;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
 }
 
+/* Granulado leve para tirar o aspecto chapado do fundo */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1000;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+h1, h2, h3 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+::selection {
+  background: rgba(129, 216, 208, 0.35);
+  color: #FFFFFF;
+}
+
 button, input, select, textarea {
   font-family: inherit;
+}
+
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:not(:disabled):active {
+  transform: translateY(1px) scale(0.99);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }

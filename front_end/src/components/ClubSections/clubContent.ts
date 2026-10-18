@@ -1,0 +1,85 @@
+// Conteúdo tirado do Instagram da academia (@clubee89). Para atualizar, edite só este arquivo.
+export const INSTAGRAM_URL = 'https://www.instagram.com/clubee89/';
+
+export interface Modality {
+  name: string;
+  text: string;
+  detail?: string;
+}
+
+export const MODALITIES: Modality[] = [
+  {
+    name: 'Musculação com treino personalizado',
+    text: 'Treino montado para o seu objetivo e acompanhado de perto pela equipe, com atendimento em horário fixo. Execução bem feita, constância e mudança de hábitos: é assim que os alunos chegam aos resultados que aparecem no nosso Instagram. A estrutura não para de crescer, e o remo foi o equipamento mais recente a chegar.',
+  },
+  {
+    name: 'Dança',
+    text: 'Você não precisa saber dançar para começar, só precisa vir. É uma aula para todas as idades, com coreografia guiada pela professora, música alta e muita risada. Ela ajuda a liberar o estresse, gastar energia e aumentar a autoestima.',
+    detail: 'Terças, 7h',
+  },
+  {
+    name: 'Muay Thai',
+    text: 'Técnica, defesa pessoal e condicionamento físico no mesmo treino, para quem sempre quis aprender uma arte marcial. A equipe começou há pouco tempo e já subiu no ringue num campeonato estadual de boxe, sem nenhuma derrota.',
+    detail: 'A partir das 18h',
+  },
+  {
+    name: 'Cross Training',
+    text: 'Circuitos rápidos e intensos que trabalham força, fôlego e resistência no mesmo treino. Cada aula é diferente da anterior, então a rotina nunca cansa. Você sai suado, desafiado e com aquela sensação de dever cumprido. Vem descobrir do que o seu corpo é capaz.',
+  },
+  {
+    name: 'Spinning',
+    text: 'Música alta e a turma pedalando junto, no embalo de cada batida. O spinning queima muitas calorias, fortalece pernas e glúteos e melhora o condicionamento sem impacto nas articulações. Você controla a carga da bike e pedala no seu ritmo, seja iniciante ou experiente.',
+  },
+];
+
+export interface ClubEvent {
+  title: string;
+  text: string;
+  url: string;
+  highlight?: string;
+}
+
+export const PAST_EVENTS: ClubEvent[] = [
+  {
+    title: 'Reality Fit',
+    text: 'Uma competição amigável de 42 dias com 28 alunos. Cada semana trazia desafios físicos, como 200 agachamentos e 200 passadas, que valiam pontos, e o público votava por enquete no Instagram. A avaliação considerou composição corporal, perda de peso, tempo nas provas, desempenho nos treinos e engajamento. Cinco finalistas fecharam o reality.',
+    highlight: '28 alunos, 42 dias',
+    url: 'https://www.instagram.com/clubee89/p/DSdGqb0CdK8/',
+  },
+  {
+    title: 'Desafio 30 dias',
+    text: 'Um mês de disciplina e constância para tirar cada participante da zona de conforto. Teve bate-papo sobre mudança de hábitos alimentares e um aulão de encerramento na Arena Pátio do Posto, com o apoio de mais de 25 comércios de Porteirão.',
+    highlight: 'Mais de R$ 2 mil em prêmios',
+    url: 'https://www.instagram.com/clubee89/p/Db0jm8zEbU0/',
+  },
+  {
+    title: 'Desafio 30 dias de Dança',
+    text: 'Um mês inteiro de aulas de dança em que as alunas trocaram a rotina por música, coreografia e movimento. O desafio terminou com chave de ouro, com muita alegria, risada e conexão, e uma homenagem especial à Dançarina 01 da turma.',
+    url: 'https://www.instagram.com/clubee89/p/DdM7fLRFPMf/',
+  },
+  {
+    title: 'Aulão de Dia das Mães',
+    text: 'Uma aula ao ar livre, na areia da Arena Pátio do Posto, para lembrar que mulher nenhuma nasceu só para cuidar dos outros: também nasceu para se cuidar, se divertir e viver. O convite foi para todas, mães, madrinhas e mães das amigas. Teve dança, pulos, muito suor e risada, e a quadra virou um encontro de alegria.',
+    url: 'https://www.instagram.com/clubee89/reel/DYH29ADug52/',
+  },
+  {
+    title: 'Muay Thai no ringue',
+    text: 'Pouco tempo depois de começar o Muay Thai, a equipe do CLUBE 89 já estava no ringue, lutando boxe no campeonato estadual Construindo Campeões. Tudo saiu como foi treinado: nenhuma derrota e muita experiência para a próxima disputa, que já está marcada. Aqui a gente ensina o que vive, com prática e verdade.',
+    url: 'https://www.instagram.com/clubee89/reel/DXCgTA5Dje1/',
+  },
+  {
+    title: 'Desafio Masculino',
+    text: 'Desafio só para os homens da academia, já com duas edições. As provas testam força, resistência e persistência, num clima de competição que puxa cada participante a ir além do próprio limite, sempre com espírito de equipe.',
+    url: 'https://www.instagram.com/clubee89/p/DRFYcTakRKa/',
+  },
+  {
+    title: 'Corre89',
+    text: 'Evento de corrida que levou alunos do CLUBE 89 para a rua. A corrida acabou, mas o hábito ficou: muitos seguiram correndo na própria rotina, cada um no seu ritmo, mas sempre unidos como equipe. Prova de que um bom evento pode mudar a rotina de quem participa.',
+    url: INSTAGRAM_URL,
+  },
+  {
+    title: 'Desafio Kids',
+    text: 'Desafios para as crianças, ensinando desde cedo a acreditar que são capazes. A pequena Melina, com 3 anos, treinou, errou e tentou de novo até acertar o alvo depois de mais de 30 saltos.',
+    url: 'https://www.instagram.com/clubee89/reel/DcrKhy-upRW/',
+  },
+];

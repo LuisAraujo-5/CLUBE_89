@@ -1,0 +1,189 @@
+/* MODALIDADES */
+.c89-modalities-section {
+  display: flex;
+  flex-direction: column;
+  gap: 2.25rem;
+}
+
+.c89-modalities-grid {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--border-color);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.c89-modality {
+  background: var(--bg-dark);
+  padding: 1.6rem 1.5rem 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  transition: background 0.25s ease;
+}
+
+.c89-modality:hover {
+  background: var(--bg-raised);
+}
+
+.c89-modality-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.c89-modality h3 {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 700;
+  line-height: 1.05;
+  text-transform: uppercase;
+  color: var(--text-main);
+}
+
+.c89-modality:hover h3 {
+  color: var(--accent);
+}
+
+.c89-modality-detail {
+  flex-shrink: 0;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--on-accent);
+  background: var(--accent);
+  padding: 0.2rem 0.5rem;
+  border-radius: 5px;
+}
+
+.c89-modality p {
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+/* Musculação ocupa duas colunas para fechar a grade sem buracos */
+.c89-modality:first-child {
+  grid-column: span 2;
+}
+
+@media (max-width: 900px) {
+  .c89-modalities-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .c89-modalities-grid {
+    grid-template-columns: 1fr;
+  }
+  .c89-modality:first-child {
+    grid-column: auto;
+  }
+}
+
+/* EVENTOS QUE JÁ ACONTECERAM */
+.c89-events-section {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.c89-events-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  flex-wrap: wrap;
+}
+
+.c89-events-insta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 0.92rem;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(129, 216, 208, 0.35);
+  padding-bottom: 2px;
+  transition: border-color 0.2s ease;
+}
+
+.c89-events-insta:hover {
+  border-color: var(--accent);
+}
+
+.c89-events-list {
+  list-style: none;
+  border-top: 1px solid var(--border-color);
+}
+
+.c89-events-list li {
+  border-bottom: 1px solid var(--border-color);
+}
+
+.c89-event {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: 1rem 1.5rem;
+  padding: 1.4rem 0.25rem;
+  color: inherit;
+  text-decoration: none;
+  transition: padding 0.25s ease, background 0.25s ease;
+  border-radius: 10px;
+}
+
+.c89-event:hover {
+  background: rgba(129, 216, 208, 0.05);
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+.c89-event h3 {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--text-main);
+  margin-bottom: 0.3rem;
+}
+
+.c89-event p {
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+  max-width: 62ch;
+}
+
+.c89-event-highlight {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.c89-event-arrow {
+  color: var(--text-dim);
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.c89-event:hover .c89-event-arrow {
+  color: var(--accent);
+  transform: translate(2px, -2px);
+}
+
+@media (max-width: 640px) {
+  .c89-event {
+    grid-template-columns: 1fr auto;
+  }
+  .c89-event-highlight {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    white-space: normal;
+  }
+}

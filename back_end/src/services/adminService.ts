@@ -111,6 +111,9 @@ export async function createStudentByAdmin(name: string, email: string, password
   if (!name || !email) {
     throw new Error('Nome e e-mail são obrigatórios');
   }
+  if (!password || password.length < 6) {
+    throw new Error('Defina uma senha inicial com pelo menos 6 caracteres');
+  }
 
   email = email.trim().toLowerCase();
   const existingUser = await prisma.user.findUnique({ where: { email } });
@@ -122,7 +125,7 @@ export async function createStudentByAdmin(name: string, email: string, password
     data: {
       name,
       email,
-      password: hashPassword(password || 'password123'),
+      password: hashPassword(password),
       role: 'ALUNO',
     },
   });

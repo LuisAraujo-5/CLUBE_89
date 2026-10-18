@@ -18,7 +18,7 @@ export const SuperAdminPage: React.FC = () => {
   const [showCreateStudentModal, setShowCreateStudentModal] = useState(false);
   const [newStudentName, setNewStudentName] = useState('');
   const [newStudentEmail, setNewStudentEmail] = useState('');
-  const [newStudentPassword, setNewStudentPassword] = useState('password123');
+  const [newStudentPassword, setNewStudentPassword] = useState('');
 
   const handleCreateStudent = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -28,7 +28,7 @@ export const SuperAdminPage: React.FC = () => {
       setShowCreateStudentModal(false);
       setNewStudentName('');
       setNewStudentEmail('');
-      setNewStudentPassword('password123');
+      setNewStudentPassword('');
       loadUsers();
     } catch (err: any) {
       alert(err.message || 'Erro ao cadastrar aluno');
@@ -181,8 +181,8 @@ export const SuperAdminPage: React.FC = () => {
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
         <div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px' }}>
-            <ShieldAlert color="#6366F1" size={18} />
-            <span style={{ fontSize: '0.8rem', fontWeight: 700, color: '#6366F1', textTransform: 'uppercase' }}>
+            <ShieldAlert color="#81D8D0" size={18} />
+            <span style={{ fontSize: '0.8rem', fontWeight: 700, color: '#81D8D0', textTransform: 'uppercase' }}>
               Painel do Proprietário & Gestão Executiva
             </span>
           </div>
@@ -266,7 +266,7 @@ export const SuperAdminPage: React.FC = () => {
                     <div style={{ fontSize: '0.775rem', color: '#94A3B8' }}>{u.email}</div>
                   </td>
                   <td>{new Date(u.createdAt).toLocaleDateString('pt-BR')}</td>
-                  <td><strong style={{ color: '#38BDF8' }}>{u.coursesOwned}</strong> curso(s)</td>
+                  <td><strong style={{ color: '#81D8D0' }}>{u.coursesOwned}</strong> curso(s)</td>
                   <td>{u.activeSessions} dispositivo(s)</td>
                   <td>
                     <select
@@ -339,7 +339,7 @@ export const SuperAdminPage: React.FC = () => {
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1rem', marginBottom: '1.5rem' }}>
             <div style={{ background: 'rgba(255,255,255,0.03)', padding: '1rem', borderRadius: '12px' }}>
               <div style={{ fontSize: '0.8rem', color: '#94A3B8' }}>Receita Aprovada</div>
-              <div style={{ fontSize: '1.6rem', fontWeight: 800, color: '#38BDF8' }}>R$ {paymentsData.totalRevenue.toFixed(2)}</div>
+              <div style={{ fontSize: '1.6rem', fontWeight: 800, color: '#81D8D0' }}>R$ {paymentsData.totalRevenue.toFixed(2)}</div>
             </div>
             <div style={{ background: 'rgba(255,255,255,0.03)', padding: '1rem', borderRadius: '12px' }}>
               <div style={{ fontSize: '0.8rem', color: '#94A3B8' }}>Transações Totais</div>
@@ -347,11 +347,11 @@ export const SuperAdminPage: React.FC = () => {
             </div>
             <div style={{ background: 'rgba(255,255,255,0.03)', padding: '1rem', borderRadius: '12px' }}>
               <div style={{ fontSize: '0.8rem', color: '#94A3B8' }}>Aprovadas</div>
-              <div style={{ fontSize: '1.6rem', fontWeight: 800, color: '#10B981' }}>{paymentsData.approvedTransactions}</div>
+              <div style={{ fontSize: '1.6rem', fontWeight: 800, color: '#81D8D0' }}>{paymentsData.approvedTransactions}</div>
             </div>
             <div style={{ background: 'rgba(255,255,255,0.03)', padding: '1rem', borderRadius: '12px' }}>
               <div style={{ fontSize: '0.8rem', color: '#94A3B8' }}>Pendentes</div>
-              <div style={{ fontSize: '1.6rem', fontWeight: 800, color: '#FF5E36' }}>{paymentsData.pendingTransactions}</div>
+              <div style={{ fontSize: '1.6rem', fontWeight: 800, color: '#81D8D0' }}>{paymentsData.pendingTransactions}</div>
             </div>
           </div>
 
@@ -369,14 +369,14 @@ export const SuperAdminPage: React.FC = () => {
             <tbody>
               {paymentsData.purchases.map((p: any) => (
                 <tr key={p.id}>
-                  <td><code style={{ fontSize: '0.75rem', color: '#6366F1' }}>{p.stoneTransactionId}</code></td>
+                  <td><code style={{ fontSize: '0.75rem', color: '#81D8D0' }}>{p.stoneTransactionId}</code></td>
                   <td>
                     <div style={{ fontWeight: 700 }}>{p.user?.name}</div>
                     <div style={{ fontSize: '0.75rem', color: '#94A3B8' }}>{p.user?.email}</div>
                   </td>
                   <td>{p.course?.title}</td>
                   <td>
-                    <strong style={{ color: '#38BDF8' }}>R$ {p.amount.toFixed(2)}</strong> ({p.paymentMethod})
+                    <strong style={{ color: '#81D8D0' }}>R$ {p.amount.toFixed(2)}</strong> ({p.paymentMethod})
                   </td>
                   <td>
                     <span className={`badge ${p.status === 'APPROVED' ? 'badge-active' : 'badge-pending'}`}>
@@ -431,7 +431,7 @@ export const SuperAdminPage: React.FC = () => {
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1rem' }}>
                   <div>
                     <h4 style={{ fontSize: '1.1rem', fontWeight: 800 }}>{course.title}</h4>
-                    <span style={{ fontSize: '0.8rem', color: '#38BDF8' }}>
+                    <span style={{ fontSize: '0.8rem', color: '#81D8D0' }}>
                       {course.isFree ? 'Gratuito' : `R$ ${course.price.toFixed(2)}`}
                     </span>
                   </div>
@@ -442,7 +442,7 @@ export const SuperAdminPage: React.FC = () => {
                 </div>
 
                 {/* Módulos do Curso */}
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', paddingLeft: '1rem', borderLeft: '2px solid rgba(99, 102, 241, 0.3)' }}>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', paddingLeft: '1rem', borderLeft: '2px solid rgba(129, 216, 208, 0.3)' }}>
                   {course.modules?.map((mod: any) => (
                     <div key={mod.id} style={{ background: 'rgba(0,0,0,0.2)', padding: '0.75rem', borderRadius: '8px' }}>
                       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.5rem' }}>
@@ -456,7 +456,7 @@ export const SuperAdminPage: React.FC = () => {
                       <div style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem', paddingLeft: '0.75rem' }}>
                         {mod.lessons?.map((l: any) => (
                           <div key={l.id} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontSize: '0.85rem' }}>
-                            <span>🎥 {l.title} <code style={{ fontSize: '0.7rem', color: '#64748B' }}>({l.youtubeVideoId})</code></span>
+                            <span>🎥 {l.title} <code style={{ fontSize: '0.7rem', color: '#7E8B91' }}>({l.youtubeVideoId})</code></span>
                             <button className="c89-action-btn-danger" style={{ padding: '0.15rem 0.4rem', fontSize: '0.675rem' }} onClick={() => handleDeleteLesson(l.id)}>
                               Excluir Aula
                             </button>
@@ -484,14 +484,14 @@ export const SuperAdminPage: React.FC = () => {
 
           {engagementMetrics && (
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '1rem', marginBottom: '1.5rem' }}>
-              <div style={{ background: 'rgba(16, 185, 129, 0.1)', border: '1px solid rgba(16, 185, 129, 0.3)', padding: '1rem', borderRadius: '12px' }}>
-                <div style={{ fontSize: '0.8rem', color: '#10B981', fontWeight: 700 }}>Alunos Ativos (≤3d)</div>
-                <div style={{ fontSize: '1.6rem', fontWeight: 800, color: '#10B981' }}>{engagementMetrics.activeCount}</div>
+              <div style={{ background: 'rgba(129, 216, 208, 0.1)', border: '1px solid rgba(129, 216, 208, 0.3)', padding: '1rem', borderRadius: '12px' }}>
+                <div style={{ fontSize: '0.8rem', color: '#81D8D0', fontWeight: 700 }}>Alunos Ativos (≤3d)</div>
+                <div style={{ fontSize: '1.6rem', fontWeight: 800, color: '#81D8D0' }}>{engagementMetrics.activeCount}</div>
               </div>
 
-              <div style={{ background: 'rgba(56, 189, 248, 0.1)', border: '1px solid rgba(56, 189, 248, 0.3)', padding: '1rem', borderRadius: '12px' }}>
-                <div style={{ fontSize: '0.8rem', color: '#38BDF8', fontWeight: 700 }}>Moderados (≤7d)</div>
-                <div style={{ fontSize: '1.6rem', fontWeight: 800, color: '#38BDF8' }}>{engagementMetrics.moderateCount}</div>
+              <div style={{ background: 'rgba(129, 216, 208, 0.1)', border: '1px solid rgba(129, 216, 208, 0.3)', padding: '1rem', borderRadius: '12px' }}>
+                <div style={{ fontSize: '0.8rem', color: '#81D8D0', fontWeight: 700 }}>Moderados (≤7d)</div>
+                <div style={{ fontSize: '1.6rem', fontWeight: 800, color: '#81D8D0' }}>{engagementMetrics.moderateCount}</div>
               </div>
 
               <div style={{ background: 'rgba(251, 146, 60, 0.1)', border: '1px solid rgba(251, 146, 60, 0.3)', padding: '1rem', borderRadius: '12px' }}>
@@ -541,12 +541,12 @@ export const SuperAdminPage: React.FC = () => {
                       </strong>
                     </td>
                     <td>
-                      <span style={{ display: 'flex', alignItems: 'center', gap: '4px', color: '#F59E0B', fontWeight: 700 }}>
+                      <span style={{ display: 'flex', alignItems: 'center', gap: '4px', color: '#C9D3D6', fontWeight: 700 }}>
                         <Flame size={14} /> {s.streak}d
                       </span>
                     </td>
                     <td>
-                      <strong>{s.coursesEnrolled}</strong> curso(s) / <strong style={{ color: '#38BDF8' }}>{s.lessonsCompleted}</strong> aula(s)
+                      <strong>{s.coursesEnrolled}</strong> curso(s) / <strong style={{ color: '#81D8D0' }}>{s.lessonsCompleted}</strong> aula(s)
                     </td>
                     <td>
                       <span className={`badge ${s.status === 'ABANDONED' ? 'badge-pending' : 'badge-active'}`}>
@@ -566,9 +566,9 @@ export const SuperAdminPage: React.FC = () => {
                         <a
                           href={`mailto:${s.email}?subject=Sentimos%20sua%20falta%20no%20Clube%2089!&body=Ol%C3%A1%20${encodeURIComponent(s.name)},%20notamos%20que%20voc%C3%AA%20est%C3%A1%20h%C3%A1%20alguns%20dias%20sem%20treinar.`}
                           style={{
-                            background: 'rgba(99, 102, 241, 0.2)',
-                            color: '#818CF8',
-                            border: '1px solid rgba(99, 102, 241, 0.4)',
+                            background: 'rgba(129, 216, 208, 0.2)',
+                            color: '#A6E5DF',
+                            border: '1px solid rgba(129, 216, 208, 0.4)',
                             padding: '0.3rem 0.6rem',
                             borderRadius: '6px',
                             fontSize: '0.75rem',
@@ -629,6 +629,8 @@ export const SuperAdminPage: React.FC = () => {
                   type="text"
                   value={newStudentPassword}
                   onChange={(e) => setNewStudentPassword(e.target.value)}
+                  minLength={6}
+                  placeholder="Mínimo 6 caracteres"
                   required
                 />
               </div>

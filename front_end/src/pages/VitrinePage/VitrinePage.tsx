@@ -1,7 +1,10 @@
 import React from 'react';
 import './VitrinePage.css';
 import { CourseCard } from '../../components/CourseCard/CourseCard';
-import { ShieldCheck, Video, Flame, ArrowRight, CheckCircle2 } from 'lucide-react';
+import { ArrowRight, Check } from 'lucide-react';
+import { AboutSection, AcademyStats, PlansSection } from '../../components/About/About';
+import { ContactSection } from '../../components/Contact/Contact';
+import { ModalitiesSection, PastEventsSection } from '../../components/ClubSections/ClubSections';
 import heroGymImg from '../../assets/hero_gym.jpg';
 
 interface VitrinePageProps {
@@ -11,6 +14,21 @@ interface VitrinePageProps {
   onOpenPlayer: (courseId: string) => void;
   onBuyCourse: (course: any) => void;
 }
+
+const BENEFITS = [
+  {
+    title: 'Acesso vitalício',
+    text: 'Você paga uma única vez e o material é seu para sempre, com todas as atualizações. Sem assinatura e sem mensalidade.',
+  },
+  {
+    title: 'eBook animado com vídeos de execução',
+    text: 'Cada exercício em vídeo, com o ângulo certo e a execução explicada, para proteger as articulações e trabalhar o músculo que você quer.',
+  },
+  {
+    title: 'Periodização de cargas',
+    text: 'Volume, descanso e progressão de carga organizados semana a semana para sair do platô e ganhar força de verdade.',
+  },
+];
 
 export const VitrinePage: React.FC<VitrinePageProps> = ({
   courses,
@@ -28,116 +46,104 @@ export const VitrinePage: React.FC<VitrinePageProps> = ({
 
   return (
     <div className="c89-vitrine-container">
-      {/* HERO SECTION - PRIMEIRA DOBRA DE ALTA CONVERSÃO */}
+      {/* Primeira dobra */}
       <section className="c89-hero-landing">
-        <div className="c89-hero-bg-overlay" style={{ backgroundImage: `linear-gradient(180deg, rgba(14, 20, 33, 0.75) 0%, rgba(11, 15, 25, 0.95) 100%), url(${heroGymImg})` }} />
+        <div className="c89-hero-bg-overlay" style={{ backgroundImage: `url(${heroGymImg})` }} />
+        <div className="c89-hero-shade" />
 
         <div className="c89-hero-content">
-          <div className="c89-hero-badge">
-            <Flame size={14} color="#38BDF8" />
-            <span>EXCLUSIVO CLUBE 89 — MANUAL DE TREINO & NUTRIÇÃO</span>
-          </div>
+          <span className="c89-hero-badge">Manual de treino e nutrição do CLUBE 89</span>
 
           <h1 className="c89-hero-headline">
-            Transforme Seu Corpo com a <span className="c89-highlight-cyan">Ciência Prática</span> da Hipertrofia Bruta
+            Treine com método.<br />
+            <span className="c89-highlight-cyan">Cresça de verdade.</span>
           </h1>
 
           <p className="c89-hero-subheadline">
-            Acesso imediato ao <strong>eBook Animado com vídeos de execução biomecânica</strong> e minicursos de periodização de cargas e nutrição avançada. Chega de treinar fofo.
+            Acesso imediato ao <strong>eBook animado com vídeos de execução</strong> e aos minicursos de periodização de cargas e nutrição. Chega de treinar no escuro.
           </p>
 
           <div className="c89-hero-cta-group">
             <button className="c89-btn-cta-cyan" onClick={scrollToGrid}>
-              <span>GARANTIR MEU ACESSO VITALÍCIO</span>
+              <span>Garantir meu acesso</span>
               <ArrowRight size={18} />
             </button>
 
             {!currentUser && (
               <button className="c89-btn-secondary-dark" onClick={onOpenLogin}>
-                Já é aluno? Fazer Login
+                Já sou aluno, entrar
               </button>
             )}
           </div>
 
-          <div className="c89-hero-trust-bar">
-            <div className="c89-trust-item">
-              <CheckCircle2 size={16} color="#10B981" />
-              <span>Acesso Vitalício Sem Mensalidade</span>
-            </div>
-            <div className="c89-trust-item">
-              <CheckCircle2 size={16} color="#10B981" />
-              <span>Vídeos HD no YouTube Privado</span>
-            </div>
-            <div className="c89-trust-item">
-              <CheckCircle2 size={16} color="#10B981" />
-              <span>Pagamento Seguro via Stone</span>
-            </div>
-          </div>
+          <ul className="c89-hero-trust-bar">
+            <li className="c89-trust-item"><Check size={15} /> Pagamento único, sem mensalidade</li>
+            <li className="c89-trust-item"><Check size={15} /> Vídeos em HD</li>
+            <li className="c89-trust-item"><Check size={15} /> Pagamento via PIX</li>
+          </ul>
         </div>
       </section>
 
-      {/* SEÇÃO DE BENEFÍCIOS & DIFERENCIAIS FORTE */}
+      <AcademyStats />
+
+      <AboutSection />
+
+      {/* Diferenciais */}
       <section className="c89-benefits-section">
-        <div className="c89-section-header">
-          <span className="c89-section-subtitle">POR QUE O CLUBE 89 É DIFERENTE</span>
-          <h2 className="c89-section-title">Engenharia de Resultados Sem Atalhos</h2>
-        </div>
-
-        <div className="c89-benefits-grid">
-          <div className="c89-benefit-card">
-            <div className="c89-benefit-icon-box">
-              <ShieldCheck size={28} color="#38BDF8" />
-            </div>
-            <h3>1. Acesso Vitalício Garantido</h3>
-            <p>
-              Você paga uma única vez e garante o material para sempre. Sem assinaturas surpresa nem mensalidades recorrentes. O conteúdo e todas as futuras atualizações são seus.
-            </p>
-          </div>
-
-          <div className="c89-benefit-card">
-            <div className="c89-benefit-icon-box">
-              <Video size={28} color="#6366F1" />
-            </div>
-            <h3>2. eBook Animado & Guia em Vídeo</h3>
-            <p>
-              Não leia apenas teoria. Visualize cada ângulo dos exercícios em vídeo HD com guia de execução biomecânica exata para proteger suas articulações e isolar o músculo alvo.
-            </p>
-          </div>
-
-          <div className="c89-benefit-card">
-            <div className="c89-benefit-icon-box">
-              <Flame size={28} color="#10B981" />
-            </div>
-            <h3>3. Periodização de Cargas de Elite</h3>
-            <p>
-              Método direto ao ponto para quebrar platôs de força. Estrutura profissional de volume, descanso e manipulação de cargas para quem busca densidade muscular de verdade.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* SEÇÃO VITRINE DE MINICURSOS & INFOPRODUTOS */}
-      <section id="c89-vitrine-grid-section" className="c89-courses-section">
-        <div className="c89-section-header">
-          <span className="c89-section-subtitle">CATÁLOGO DE CONTEÚDOS</span>
-          <h2 className="c89-section-title">Minicursos & Infoprodutos Disponíveis</h2>
-          <p style={{ color: '#94A3B8', fontSize: '0.95rem', maxWidth: '600px', margin: '0.5rem auto 0 auto' }}>
-            Escolha o módulo ideal para o seu momento atual e libere seu acesso imediatamente após o checkout.
+        <div className="c89-benefits-intro">
+          <span className="c89-section-subtitle">Por que o CLUBE 89</span>
+          <h2 className="c89-section-title">Resultado sem atalho, com método.</h2>
+          <p className="c89-section-lead">
+            Conteúdo direto ao ponto, organizado para você aplicar no seu treino desde a primeira semana.
           </p>
         </div>
 
-        <div className="c89-vitrine-grid">
-          {courses.map((course) => (
-            <CourseCard
-              key={course.id}
-              course={course}
-              onAccess={(id) => onOpenPlayer(id)}
-              onBuy={() => onBuyCourse(course)}
-            />
+        <ol className="c89-benefits-list">
+          {BENEFITS.map((b, i) => (
+            <li key={b.title} className="c89-benefit-row">
+              <span className="c89-benefit-num">{String(i + 1).padStart(2, '0')}</span>
+              <div>
+                <h3>{b.title}</h3>
+                <p>{b.text}</p>
+              </div>
+            </li>
           ))}
-        </div>
+        </ol>
       </section>
+
+      <ModalitiesSection />
+
+      <PlansSection />
+
+      {/* Vitrine de minicursos e infoprodutos */}
+      <section id="c89-vitrine-grid-section" className="c89-courses-section">
+        <div className="c89-section-header">
+          <span className="c89-section-subtitle">Catálogo</span>
+          <h2 className="c89-section-title">Minicursos e infoprodutos</h2>
+          <p className="c89-section-lead">
+            Escolha o conteúdo certo para o seu momento. O acesso é liberado logo depois da confirmação do pagamento.
+          </p>
+        </div>
+
+        {courses.length === 0 ? (
+          <p className="c89-empty-state">Nenhum conteúdo publicado ainda. Volte em breve.</p>
+        ) : (
+          <div className="c89-vitrine-grid">
+            {courses.map((course) => (
+              <CourseCard
+                key={course.id}
+                course={course}
+                onAccess={(id) => onOpenPlayer(id)}
+                onBuy={() => onBuyCourse(course)}
+              />
+            ))}
+          </div>
+        )}
+      </section>
+
+      <PastEventsSection />
+
+      <ContactSection />
     </div>
   );
 };
-
