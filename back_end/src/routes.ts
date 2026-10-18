@@ -35,6 +35,9 @@ router.post('/auth/register', authController.register);
 router.post('/auth/login', authController.login);
 router.get('/auth/me', authController.getMe);
 router.post('/auth/logout', authController.logout);
+router.post('/auth/forgot-password', authController.forgotPassword);
+router.post('/auth/reset-password', authController.resetPassword);
+router.post('/auth/change-password', requireAuth, authController.changePassword);
 
 // Cursos & Vitrine (Área do Aluno)
 router.get('/courses', courseController.getCourses);
@@ -61,6 +64,7 @@ router.post('/admin/students', staffOnly, adminController.createStudent);
 router.get('/superadmin/users', staffOnly, superadminController.getUsers);
 router.patch('/superadmin/users/role', ownerOnly, superadminController.updateUserRole);
 router.delete('/superadmin/users/:id', ownerOnly, superadminController.deleteUser);
+router.post('/superadmin/users/:id/reset-link', ownerOnly, authController.generateResetLink);
 
 router.get('/superadmin/payments', ownerOnly, superadminController.getPayments);
 router.patch('/superadmin/payments/status', ownerOnly, superadminController.updatePaymentStatus);

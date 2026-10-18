@@ -10,6 +10,7 @@ import { ClassroomPage } from './pages/ClassroomPage/ClassroomPage';
 import { MyStudentsPage } from './pages/MyStudentsPage/MyStudentsPage';
 import { AdminPanel } from './components/AdminPanel/AdminPanel';
 import { SuperAdminPage } from './pages/SuperAdminPage/SuperAdminPage';
+import { ChangePasswordModal, ResetPasswordModal } from './components/PasswordModals/PasswordModals';
 
 export function App() {
   const [currentTab, setCurrentTab] = useState('vitrine'); // vitrine, meus-cursos, player, admin, superadmin
@@ -24,10 +25,19 @@ export function App() {
 
   // Auth Modal
   const [loginModalOpen, setLoginModalOpen] = useState(false);
-  const [authMode, setAuthMode] = useState<'login' | 'register'>('login');
+  const [authMode, setAuthMode] = useState<'login' | 'register' | 'forgot'>('login');
   const [registerName, setRegisterName] = useState('');
   const [loginEmail, setLoginEmail] = useState('');
   const [loginPassword, setLoginPassword] = useState('');
+
+  // Senha: link de redefinição (?reset=...) e troca pelo aluno logado
+  const [resetToken, setResetToken] = useState(() => new URLSearchParams(window.location.search).get('reset'));
+  const [changePasswordOpen, setChangePasswordOpen] = useState(false);
+
+  const closeResetModal = () => {
+    setResetToken(null);
+    window.history.replaceState(null, '', window.location.pathname);
+  };
 
   // Mantém o usuário logado ao recarregar a página
   useEffect(() => {
@@ -86,6 +96,17 @@ export function App() {
     }
   };
 
+  const handleForgotPassword = async (e: React.FormEvent) => {
+    e.preventDefault();
+    try {
+      const data = await api.forgotPassword(loginEmail);
+      alert(data.message);
+      setAuthMode('login');
+    } catch (err: any) {
+      alert(err.message || 'Erro ao solicitar nova senha');
+    }
+  };
+
   const handleOpenPlayer = async (courseId: string) => {
     try {
       const data = await api.getCourseDetails(courseId);
@@ -128,6 +149,7 @@ export function App() {
           setCurrentUser(null);
           setCurrentTab('vitrine');
         }}
+        onChangePassword={() => setChangePasswordOpen(true)}
         onOpenLogin={() => setLoginModalOpen(true)}
       />
 
@@ -190,7 +212,7 @@ export function App() {
           <div className="c89-modal-card" style={{ maxWidth: '400px', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
             <img src={logoImg} alt="CLUBE 89" style={{ height: '54px', width: 'auto', marginBottom: '0.75rem', borderRadius: '8px' }} />
             <h2 style={{ fontSize: '1.25rem', fontWeight: 800, textAlign: 'center' }}>
-              {authMode === 'register' ? 'Criar conta no CLUBE 89' : 'Acessar CLUBE 89'}
+              {authMode === 'register' ? 'Criar conta no CLUBE 89' : authMode === 'forgot' ? 'Esqueci minha senha' : 'Acessar CLUBE 89'}
             </h2>
 
             {/* Contas de teste aparecem só em desenvolvimento */}
@@ -226,6 +248,20 @@ export function App() {
             </div>
             )}
 
+            {authMode === 'forgot' ? (
+              <form onSubmit={handleForgotPassword} style={{ display: 'flex', flexDirection: 'column', gap: '1rem', marginTop: '0.5rem', width: '100%' }}>
+                <p style={{ fontSize: '0.85rem', color: '#94A3B8', textAlign: 'center' }}>
+                  Informe o e-mail da sua conta. Enviaremos um link para você criar uma nova senha.
+                </p>
+                <div className="c89-form-group" style={{ marginBottom: 0 }}>
+                  <label>E-mail</label>
+                  <input type="email" value={loginEmail} onChange={(e) => setLoginEmail(e.target.value)} required />
+                </div>
+                <button className="c89-btn-submit" type="submit" style={{ marginTop: '0.5rem' }}>
+                  Enviar link
+                </button>
+              </form>
+            ) : (
             <form onSubmit={handleLogin} style={{ display: 'flex', flexDirection: 'column', gap: '1rem', marginTop: '0.5rem' }}>
               {authMode === 'register' && (
                 <div className="c89-form-group" style={{ marginBottom: 0 }}>
@@ -251,12 +287,22 @@ export function App() {
                 {authMode === 'register' ? 'Criar conta' : 'Entrar'}
               </button>
             </form>
+            )}
+
+            {authMode === 'login' && (
+              <button
+                onClick={() => setAuthMode('forgot')}
+                style={{ background: 'none', border: 'none', color: '#94A3B8', fontSize: '0.8rem', cursor: 'pointer', marginTop: '0.75rem' }}
+              >
+                Esqueci minha senha
+              </button>
+            )}
 
             <button
-              onClick={() => setAuthMode(authMode === 'register' ? 'login' : 'register')}
+              onClick={() => setAuthMode(authMode === 'login' ? 'register' : 'login')}
               style={{ background: 'none', border: 'none', color: '#38BDF8', fontSize: '0.85rem', cursor: 'pointer', marginTop: '0.5rem' }}
             >
-              {authMode === 'register' ? 'Já tenho conta. Entrar' : 'Não tem conta? Criar conta'}
+              {authMode === 'login' ? 'Não tem conta? Criar conta' : 'Já tenho conta. Entrar'}
             </button>
 
             <button
@@ -268,6 +314,23 @@ export function App() {
           </div>
         </div>
       )}
+
+      {resetToken && (
+        <ResetPasswordModal
+          token={resetToken}
+          onClose={closeResetModal}
+          onDone={() => {
+            closeResetModal();
+            // A redefinição encerra todas as sessões
+            localStorage.removeItem('c89_token');
+            setCurrentUser(null);
+            setAuthMode('login');
+            setLoginModalOpen(true);
+          }}
+        />
+      )}
+
+      {changePasswordOpen && currentUser && <ChangePasswordModal onClose={() => setChangePasswordOpen(false)} />}
     </div>
   );
 }

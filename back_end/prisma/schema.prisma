@@ -40,8 +40,23 @@ model User {
   userActivity          UserActivity?
   accessLogs            AccessLog[]
   teacherAttendanceLogs TeacherAttendanceLog[]
+  passwordResets        PasswordReset[]
 
   @@map("users")
+}
+
+// Link de redefinição de senha: só o hash do token fica salvo, vale 1 hora e é usado uma vez.
+model PasswordReset {
+  id        String    @id @default(uuid())
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tokenHash String    @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([userId, createdAt])
+  @@map("password_resets")
 }
 
 model Session {
