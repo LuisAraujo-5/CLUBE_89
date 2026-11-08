@@ -94,6 +94,11 @@ export async function updatePaymentStatus(purchaseId: string, status: 'APPROVED'
 
   // Atualiza acesso ao curso no SQLite com base no novo status
   if (status === 'APPROVED') {
+    // Outras tentativas pendentes do mesmo curso (ex.: gerou PIX e depois pagou no cartão) saem da fila
+    await prisma.purchase.updateMany({
+      where: { userId: purchase.userId, courseId: purchase.courseId, status: 'PENDING', id: { not: purchase.id } },
+      data: { status: 'CANCELLED' },
+    });
     await prisma.courseAccess.upsert({
       where: {
         userId_courseId: {

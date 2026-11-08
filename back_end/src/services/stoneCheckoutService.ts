@@ -35,19 +35,24 @@ export async function processCheckoutInitiation(userId: string, courseId: string
     throw new Error('Você já possui acesso a este curso');
   }
 
-  // Referência curta que vai no PIX (ou na mensagem do cartão) e identifica o pagamento
-  const stoneTransactionId = `C89${crypto.randomBytes(6).toString('hex').toUpperCase()}`;
-
-  const purchase = await prisma.purchase.create({
-    data: {
-      userId,
-      courseId: course.id,
-      amount: course.price,
-      paymentMethod: method,
-      status: 'PENDING',
-      stoneTransactionId,
-    },
-  });
+  // Se o aluno clicar de novo, reaproveita a compra pendente em vez de criar outra no painel
+  const purchase =
+    (await prisma.purchase.findFirst({
+      where: { userId, courseId: course.id, paymentMethod: method, status: 'PENDING', amount: course.price },
+      orderBy: { createdAt: 'desc' },
+    })) ??
+    (await prisma.purchase.create({
+      data: {
+        userId,
+        courseId: course.id,
+        amount: course.price,
+        paymentMethod: method,
+        status: 'PENDING',
+        // Referência curta que vai no PIX (ou na mensagem do cartão) e identifica o pagamento
+        stoneTransactionId: `C89${crypto.randomBytes(6).toString('hex').toUpperCase()}`,
+      },
+    }));
+  const stoneTransactionId = purchase.stoneTransactionId!;
 
   if (method === 'CREDIT_CARD') {
     return {
