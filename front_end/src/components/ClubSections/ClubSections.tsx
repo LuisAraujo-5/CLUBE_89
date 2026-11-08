@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, Clock, Users, Trophy } from 'lucide-react';
 import './ClubSections.css';
 import { INSTAGRAM_URL, MODALITIES, PAST_EVENTS } from './clubContent';
 
@@ -16,11 +16,20 @@ export const ModalitiesSection: React.FC = () => (
     <ul className="c89-modalities-grid">
       {MODALITIES.map((m) => (
         <li key={m.name} className="c89-modality">
-          <div className="c89-modality-head">
-            <h3>{m.name}</h3>
-            {m.detail && <span className="c89-modality-detail">{m.detail}</span>}
-          </div>
+          <h3>{m.name}</h3>
           <p>{m.text}</p>
+          <dl className="c89-modality-meta">
+            {m.detail && (
+              <div className="c89-modality-meta-row is-time">
+                <dt><Clock size={15} aria-hidden="true" /><span className="c89-sr-only">Horário</span></dt>
+                <dd>{m.detail}</dd>
+              </div>
+            )}
+            <div className="c89-modality-meta-row">
+              <dt><Users size={15} aria-hidden="true" /><span className="c89-sr-only">Para quem</span></dt>
+              <dd>{m.audience}</dd>
+            </div>
+          </dl>
         </li>
       ))}
     </ul>
@@ -43,6 +52,19 @@ export const PastEventsSection: React.FC = () => (
       {PAST_EVENTS.map((e) => (
         <li key={e.title}>
           <a className="c89-event" href={e.url} target="_blank" rel="noopener noreferrer">
+            {e.image ? (
+              <img
+                className="c89-event-thumb"
+                src={e.image}
+                alt=""
+                loading="lazy"
+                style={e.imagePosition ? { objectPosition: e.imagePosition } : undefined}
+              />
+            ) : (
+              <span className="c89-event-thumb c89-event-thumb--empty" aria-hidden="true">
+                <Trophy size={26} />
+              </span>
+            )}
             <div className="c89-event-body">
               <h3>{e.title}</h3>
               <p>{e.text}</p>

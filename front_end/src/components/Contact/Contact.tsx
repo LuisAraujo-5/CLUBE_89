@@ -8,7 +8,7 @@ import { INSTAGRAM_URL } from '../ClubSections/clubContent';
 const OPENING_HOURS = ['6h às 10h', '15h às 20h30'];
 
 const whatsappNumber = '55' + company.whatsapp.replace(/\D/g, '');
-const whatsappLink = (text: string) => `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(text)}`;
+export const whatsappLink = (text: string) => `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(text)}`;
 
 const InstagramIcon: React.FC<{ size?: number }> = ({ size = 18 }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
