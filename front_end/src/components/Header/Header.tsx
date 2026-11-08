@@ -27,7 +27,7 @@ export const Header: React.FC<HeaderProps> = ({
         <div className="c89-logo-title">EAD & Infoprodutos</div>
       </div>
 
-      <nav className="c89-nav">
+      <nav className={`c89-nav${currentUser ? '' : ' c89-nav--guest'}`}>
         <button
           className={`c89-nav-btn ${currentTab === 'vitrine' ? 'active' : ''}`}
           onClick={() => setCurrentTab('vitrine')}

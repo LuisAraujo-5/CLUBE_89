@@ -325,7 +325,11 @@
   .c89-hero-landing {
     border-radius: 16px;
     min-height: 0;
-    padding: 9rem 1.25rem 2rem;
+    padding: 7rem 1.25rem 2rem;
+  }
+  /* No celular o texto ocupa a foto inteira, então o escurecimento vem de cima a baixo */
+  .c89-hero-shade {
+    background: linear-gradient(180deg, rgba(10, 13, 15, 0.35) 0%, rgba(10, 13, 15, 0.82) 30%, rgba(10, 13, 15, 0.96) 100%);
   }
   .c89-benefit-row {
     grid-template-columns: 3.25rem 1fr;

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Clock, MapPin, MessageCircle, Phone, Send, X } from 'lucide-react';
 import './Contact.css';
 import { company } from '../../legal/companyInfo';
@@ -100,6 +100,12 @@ export const ContactSection: React.FC = () => {
 
 export const WhatsAppFloat: React.FC = () => {
   const [bubble, setBubble] = useState(true);
+
+  // O aviso some sozinho para não ficar por cima do conteúdo enquanto a pessoa rola a página
+  useEffect(() => {
+    const timer = window.setTimeout(() => setBubble(false), 9000);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   return (
     <div className="c89-wa-float">

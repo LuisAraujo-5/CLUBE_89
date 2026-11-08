@@ -161,6 +161,14 @@
     clip: rect(0 0 0 0);
     white-space: nowrap;
   }
+  /* Visitante só vê dois botões, então dá para manter o nome da vitrine */
+  .c89-nav--guest .c89-nav-label {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip: auto;
+  }
   .c89-nav-btn {
     min-width: 44px;
     min-height: 44px;
