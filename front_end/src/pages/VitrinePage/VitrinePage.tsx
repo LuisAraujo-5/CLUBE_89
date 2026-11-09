@@ -1,9 +1,9 @@
 import React from 'react';
 import './VitrinePage.css';
 import { CourseCard } from '../../components/CourseCard/CourseCard';
-import { ArrowRight, Check } from 'lucide-react';
+import { ArrowRight, Check, MessageCircle } from 'lucide-react';
 import { AboutSection, AcademyStats, PlansSection } from '../../components/About/About';
-import { ContactSection } from '../../components/Contact/Contact';
+import { ContactSection, whatsappLink } from '../../components/Contact/Contact';
 import { ModalitiesSection, PastEventsSection } from '../../components/ClubSections/ClubSections';
 import heroGymImg from '../../assets/hero_gym.jpg';
 
@@ -126,7 +126,23 @@ export const VitrinePage: React.FC<VitrinePageProps> = ({
         </div>
 
         {courses.length === 0 ? (
-          <p className="c89-empty-state">Nenhum conteúdo publicado ainda. Volte em breve.</p>
+          <div className="c89-empty-state">
+            <span className="c89-empty-kicker">Em produção</span>
+            <h3>Os primeiros minicursos estão chegando</h3>
+            <p>
+              O material de treino, periodização e nutrição está sendo preparado.
+              Chame a gente no WhatsApp para ser avisado assim que abrir.
+            </p>
+            <a
+              className="c89-btn-cta-cyan"
+              href={whatsappLink('Olá! Quero ser avisado quando os minicursos do CLUBE 89 abrirem.')}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <MessageCircle size={18} aria-hidden="true" />
+              <span>Quero ser avisado</span>
+            </a>
+          </div>
         ) : (
           <div className="c89-vitrine-grid">
             {courses.map((course) => (

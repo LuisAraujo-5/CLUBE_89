@@ -29,13 +29,6 @@
   background: var(--bg-raised);
 }
 
-.c89-modality-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.75rem;
-}
-
 .c89-modality h3 {
   font-family: var(--font-display);
   font-size: 1.55rem;
@@ -43,26 +36,55 @@
   line-height: 1.05;
   text-transform: uppercase;
   color: var(--text-main);
+  transition: color 0.2s ease;
 }
 
 .c89-modality:hover h3 {
   color: var(--accent);
 }
 
-.c89-modality-detail {
-  flex-shrink: 0;
-  font-size: 0.78rem;
+/* Horário e público ficam no pé do card, alinhados entre os cards */
+.c89-modality-meta {
+  margin-top: auto;
+  padding-top: 0.9rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.c89-modality-meta-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.82rem;
   font-weight: 600;
-  color: var(--on-accent);
+  color: var(--text-main);
+  background: var(--bg-raised);
+  border: 1px solid var(--border-color);
+  padding: 0.3rem 0.6rem;
+  border-radius: 6px;
+}
+
+.c89-modality-meta-row dt {
+  display: inline-flex;
+  color: var(--accent);
+}
+
+.c89-modality-meta-row.is-time {
   background: var(--accent);
-  padding: 0.2rem 0.5rem;
-  border-radius: 5px;
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+
+.c89-modality-meta-row.is-time dt {
+  color: var(--on-accent);
 }
 
 .c89-modality p {
-  font-size: 0.92rem;
+  font-size: 0.95rem;
   line-height: 1.6;
   color: var(--text-muted);
+  max-width: 52ch;
 }
 
 /* Musculação ocupa duas colunas para fechar a grade sem buracos */
@@ -128,7 +150,7 @@
 
 .c89-event {
   display: grid;
-  grid-template-columns: 1fr auto auto;
+  grid-template-columns: auto 1fr auto auto;
   align-items: center;
   gap: 1rem 1.5rem;
   padding: 1.4rem 0.25rem;
@@ -142,6 +164,30 @@
   background: rgba(129, 216, 208, 0.05);
   padding-left: 1rem;
   padding-right: 1rem;
+}
+
+.c89-event-thumb {
+  width: 104px;
+  height: 104px;
+  border-radius: 10px;
+  object-fit: cover;
+  background: var(--bg-raised);
+  border: 1px solid var(--border-color);
+  filter: saturate(0.85);
+  transition: filter 0.25s ease, transform 0.25s ease;
+}
+
+.c89-event:hover .c89-event-thumb {
+  filter: saturate(1);
+  transform: scale(1.03);
+}
+
+.c89-event-thumb--empty {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+  background: radial-gradient(120% 120% at 0% 0%, rgba(129, 216, 208, 0.14), var(--bg-raised) 70%);
 }
 
 .c89-event h3 {
@@ -179,11 +225,18 @@
 
 @media (max-width: 640px) {
   .c89-event {
-    grid-template-columns: 1fr auto;
+    grid-template-columns: 72px 1fr auto;
+    align-items: start;
+    gap: 0.75rem 1rem;
+  }
+  .c89-event-thumb {
+    width: 72px;
+    height: 72px;
   }
   .c89-event-highlight {
-    grid-column: 1 / -1;
+    grid-column: 2 / -1;
     grid-row: 2;
     white-space: normal;
+    font-size: 1rem;
   }
 }
