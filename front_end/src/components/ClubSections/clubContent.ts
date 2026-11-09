@@ -60,6 +60,17 @@ export interface ClubEvent {
 
 export const PAST_EVENTS: ClubEvent[] = [
   {
+    title: '3 anos de CLUBE 89',
+    text: 'Três anos de história, contados pelas pessoas que fazem o clube: amizades que nasceram entre uma série e outra, metas alcançadas e alunos que vieram treinar até nos dias sem motivação. O CLUBE 89 nasceu para levar saúde e movimento a Porteirão e virou uma segunda casa para muita gente.',
+    highlight: '3 anos',
+    url: 'https://www.instagram.com/clubee89/reel/DfHiHHBT_-U/',
+  },
+  {
+    title: 'Outubro Rosa',
+    text: 'Um encontro só para as alunas, com muito carinho, conscientização e incentivo ao autocuidado. O recado foi lembrar todo dia de cuidar da saúde, se movimentar e olhar com mais amor para si mesma.',
+    url: 'https://www.instagram.com/clubee89/p/De5KdzFuVOI/',
+  },
+  {
     title: 'Reality Fit',
     text: 'Uma competição amigável de 42 dias com 28 alunos. Cada semana trazia desafios físicos, como 200 agachamentos e 200 passadas, que valiam pontos, e o público votava por enquete no Instagram. A avaliação considerou composição corporal, perda de peso, tempo nas provas, desempenho nos treinos e engajamento. Cinco finalistas fecharam o reality.',
     highlight: '28 alunos, 42 dias',

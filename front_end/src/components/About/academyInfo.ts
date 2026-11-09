@@ -6,7 +6,7 @@ export const ACADEMY_STATS = [
   { value: '3', label: 'treinadores' },
 ];
 
-export const YEARS_LABEL = '+2 anos';
+export const YEARS_LABEL = '3 anos';
 
 export const ABOUT_HIGHLIGHTS = [
   'Mais de 50 equipamentos',
