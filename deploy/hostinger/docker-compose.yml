@@ -1,0 +1,39 @@
+# Produção numa VPS (Hostinger ou qualquer servidor com Docker).
+# Não rode direto: use ./deploy/hostinger/atualizar.sh na pasta do projeto (ele passa o back_end/.env).
+name: clube89
+
+services:
+  clube89:
+    build: ../..
+    env_file: ../../back_end/.env
+    environment:
+      - DATABASE_URL=file:/data/clube89.db
+    volumes:
+      - dados:/data
+    restart: always
+    # Sem porta pública: só o Caddy fala com o site.
+    expose:
+      - "3333"
+
+  # Caddy: recebe o tráfego nas portas 80/443 e emite o certificado HTTPS (cadeado) sozinho.
+  caddy:
+    image: caddy:2.8-alpine
+    depends_on:
+      - clube89
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      - "DOMAIN=${DOMAIN:?Defina DOMAIN no back_end/.env (exemplo DOMAIN=clube89.com.br)}"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    restart: always
+
+volumes:
+  # Nome fixo para o backup.sh encontrar o banco.
+  dados:
+    name: clube89_dados
+  caddy_data:
+  caddy_config:

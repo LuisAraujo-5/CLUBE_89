@@ -10,7 +10,7 @@
     "db:push": "prisma db push",
     "db:seed": "tsx prisma/seed.ts",
     "create-owner": "node dist/scripts/createOwner.js",
-    "start:prod": "prisma db push --skip-generate && node dist/scripts/createOwner.js && node dist/server.js"
+    "start:prod": "node dist/scripts/checkVolume.js && prisma db push --skip-generate && node dist/scripts/createOwner.js && node dist/server.js"
   },
   "prisma": {
     "seed": "tsx prisma/seed.ts"
