@@ -17,7 +17,7 @@ export const company = {
   refundTime: '7 dias úteis',
   // Data em que esta versão dos textos foi publicada. Ao mudar os textos, troque também
   // CURRENT_TERMS_VERSION em back_end/src/lib/terms.ts para pedir o aceite de novo.
-  lastUpdated: '18/10/2026', // ex.: 01/11/2026
+  lastUpdated: '08/11/2026', // ex.: 01/11/2026
 };
 
 export const isPlaceholder = (value: string) => value.startsWith('[');

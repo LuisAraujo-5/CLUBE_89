@@ -3,6 +3,13 @@ import './SuperAdminPage.css';
 import { api } from '../../services/api';
 import { Users, CreditCard, BookOpen, ShieldAlert, Trash2, CheckCircle2, XCircle, RefreshCw, Activity, Flame, UserPlus, KeyRound } from 'lucide-react';
 
+const paymentStatusLabel: Record<string, string> = {
+  PENDING: 'Pendente',
+  APPROVED: 'Aprovado',
+  CANCELLED: 'Cancelado',
+  REFUNDED: 'Estornado',
+};
+
 export const SuperAdminPage: React.FC = () => {
   const [subTab, setSubTab] = useState<'users' | 'payments' | 'courses' | 'engagement'>('users');
 
@@ -207,7 +214,7 @@ export const SuperAdminPage: React.FC = () => {
           className={`c89-superadmin-tab ${subTab === 'payments' ? 'active' : ''}`}
           onClick={() => setSubTab('payments')}
         >
-          <CreditCard size={18} /> Gerenciar Pagamentos Stone
+          <CreditCard size={18} /> Pagamentos (PIX e cartão)
         </button>
 
         <button
@@ -330,16 +337,16 @@ export const SuperAdminPage: React.FC = () => {
       {subTab === 'payments' && paymentsData && (
         <div className="c89-superadmin-card">
           <h3 style={{ fontSize: '1.1rem', fontWeight: 800, marginBottom: '0.5rem' }}>
-            Histórico Oficial de Transações Stone
+            Histórico de pagamentos
           </h3>
           <p style={{ fontSize: '0.85rem', color: '#94A3B8', marginBottom: '1.5rem' }}>
-            Acompanhe o faturamento, valide webhooks da Stone e altere manualmente o status financeiro de qualquer compra.
+            Para cartão, procure o código da compra que o aluno mandou no WhatsApp e clique em Aprovar depois que a Stone confirmar o pagamento no app. Para PIX, confira o recebimento no banco.
           </p>
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1rem', marginBottom: '1.5rem' }}>
             <div style={{ background: 'rgba(255,255,255,0.03)', padding: '1rem', borderRadius: '12px' }}>
               <div style={{ fontSize: '0.8rem', color: '#94A3B8' }}>Receita Aprovada</div>
-              <div style={{ fontSize: '1.6rem', fontWeight: 800, color: '#81D8D0' }}>R$ {paymentsData.totalRevenue.toFixed(2)}</div>
+              <div style={{ fontSize: '1.6rem', fontWeight: 800, color: '#81D8D0' }}>R$ {paymentsData.totalRevenue.toFixed(2).replace('.', ',')}</div>
             </div>
             <div style={{ background: 'rgba(255,255,255,0.03)', padding: '1rem', borderRadius: '12px' }}>
               <div style={{ fontSize: '0.8rem', color: '#94A3B8' }}>Transações Totais</div>
@@ -358,7 +365,7 @@ export const SuperAdminPage: React.FC = () => {
           <table className="c89-table">
             <thead>
               <tr>
-                <th>ID Transação Stone</th>
+                <th>Código da compra</th>
                 <th>Aluno</th>
                 <th>Curso Comprado</th>
                 <th>Valor / Método</th>
@@ -376,11 +383,14 @@ export const SuperAdminPage: React.FC = () => {
                   </td>
                   <td>{p.course?.title}</td>
                   <td>
-                    <strong style={{ color: '#81D8D0' }}>R$ {p.amount.toFixed(2)}</strong> ({p.paymentMethod})
+                    <strong style={{ color: '#81D8D0' }}>R$ {p.amount.toFixed(2).replace('.', ',')}</strong>
+                    <div style={{ fontSize: '0.75rem', color: '#C9D3D6' }}>
+                      {p.paymentMethod === 'CREDIT_CARD' ? 'Cartão (link Stone)' : 'PIX'}
+                    </div>
                   </td>
                   <td>
                     <span className={`badge ${p.status === 'APPROVED' ? 'badge-active' : 'badge-pending'}`}>
-                      {p.status}
+                      {paymentStatusLabel[p.status] || p.status}
                     </span>
                   </td>
                   <td>
