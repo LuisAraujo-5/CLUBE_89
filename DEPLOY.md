@@ -18,9 +18,12 @@ Hospedagem escolhida: **Railway** (plano Hobby, US$ 5 por mês com uso incluído
 
 1. **New Project → Deploy from GitHub repo → CLUBE_89**. Autorize o acesso ao repositório se ele pedir.
 2. O Railway lê o `railway.json` e usa o `Dockerfile` sozinho. O primeiro deploy vai falhar ou ficar sem banco até os passos abaixo; é normal.
-3. No serviço, clique com o botão direito (ou **+ Create**) → **Volume**, e em **Mount path** escreva `/data`.
+3. **Volume (obrigatório).** No canvas do projeto, clique com o botão direito no serviço (ou em **+ Create**) → **Volume**, ligue ao serviço CLUBE_89 e em **Mount path** escreva exatamente `/data`. É ali que fica o banco (`/data/clube89.db`).
+   - Sem o volume, o site **não sobe**: o log mostra `❌ Nenhum volume ligado a este serviço` e o Railway mantém a versão anterior no ar. Isso é proposital, para nenhum deploy apagar alunos e vendas.
+   - Com o volume certo, o log mostra `💾 Volume persistente em /data encontrado.`
+4. **Backups do volume.** Clique no volume → aba **Backups** → ative os backups automáticos (diário e semanal). Antes de qualquer mudança grande, clique em **Backup now**.
 
-## 4. Variáveis (aba Variables do serviço)
+## 5. Variáveis (aba Variables do serviço)
 
 | Variável | O que colocar |
 |---|---|
@@ -37,7 +40,7 @@ Não precisa definir `DATABASE_URL` nem `PORT`: já vêm prontos.
 
 Clique em **Deploy** para aplicar. No log deve aparecer `👑 Proprietário criado`.
 
-## 5. Ligar o domínio
+## 6. Ligar o domínio
 
 1. No serviço: **Settings → Networking → Custom Domain** e digite `www.clube89.com.br`. O Railway mostra um registro **CNAME**.
 2. No Registro.br: **Domínio → Editar zona (DNS)** → novo registro tipo **CNAME**, nome `www`, valor = o endereço que o Railway mostrou.
@@ -45,7 +48,7 @@ Clique em **Deploy** para aplicar. No log deve aparecer `👑 Proprietário cria
 
 O Registro.br não aceita CNAME no domínio sem `www`. Para `clube89.com.br` também abrir, a forma mais simples é passar o DNS para o Cloudflare (grátis) e cadastrar o domínio sem `www` no Railway também.
 
-## 6. Primeiro acesso
+## 7. Primeiro acesso
 
 1. Entre no site com `OWNER_EMAIL` e `OWNER_PASSWORD`.
 2. Apague a variável `OWNER_PASSWORD` no Railway. A conta continua, a variável só servia para criá-la. Ela também nunca transforma uma conta já cadastrada em proprietário.
@@ -53,7 +56,7 @@ O Registro.br não aceita CNAME no domínio sem `www`. Para `clube89.com.br` tam
 ## Atualizações e cuidados
 
 - Cada mudança que entra na branch `main` do GitHub vai para o ar sozinha.
-- Ative backups do volume em **Volume → Backups** no Railway.
+- Para restaurar um backup: volume → **Backups** → escolha a data → **Restore**. O serviço reinicia com o banco daquele dia.
 - **Nunca** rode `npm run db:seed` em produção: ele apaga o banco (em produção ele se recusa a rodar).
 
 ## Sem Railway (qualquer servidor com Docker)
