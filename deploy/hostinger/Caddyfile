@@ -1,0 +1,9 @@
+# O endereço oficial é com www. Quem digitar sem www é levado para ele.
+{$DOMAIN} {
+	redir https://www.{$DOMAIN}{uri} permanent
+}
+
+www.{$DOMAIN} {
+	encode zstd gzip
+	reverse_proxy clube89:3333
+}
