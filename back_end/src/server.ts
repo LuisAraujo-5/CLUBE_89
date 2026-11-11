@@ -41,6 +41,16 @@ const authLimiter = rateLimit({
   legacyHeaders: false,
   message: { error: 'Muitas tentativas. Aguarde alguns minutos e tente de novo.' },
 });
+// "Esqueci a senha" sempre responde com sucesso (para não revelar quem tem conta), então o limite acima
+// nunca contaria esses pedidos. Este conta todos, para ninguém usar o site para disparar e-mails em massa.
+const forgotPasswordLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 10,
+  standardHeaders: 'draft-7',
+  legacyHeaders: false,
+  message: { error: 'Muitos pedidos de nova senha. Aguarde alguns minutos e tente de novo.' },
+});
+app.use('/api/auth/forgot-password', forgotPasswordLimiter);
 app.use(
   ['/api/auth/login', '/api/auth/register', '/api/auth/forgot-password', '/api/auth/reset-password', '/api/auth/change-password'],
   authLimiter

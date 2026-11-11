@@ -7,12 +7,15 @@ export async function processCheckoutInitiation(userId: string, courseId: string
     throw new Error('userId e courseId são obrigatórios');
   }
 
-  if (paymentMethod && paymentMethod !== 'PIX') {
-    throw new Error('No momento aceitamos apenas pagamento via PIX');
+  // Cartão é pago por um Link de Pagamento da Stone que a academia envia pelo WhatsApp.
+  // O site só registra a compra; a academia aprova no painel quando a Stone confirmar.
+  const method = paymentMethod === 'CREDIT_CARD' ? 'CREDIT_CARD' : paymentMethod === undefined || paymentMethod === 'PIX' ? 'PIX' : null;
+  if (!method) {
+    throw new Error('Forma de pagamento inválida. Use PIX ou cartão de crédito.');
   }
 
   const pixKey = process.env.PIX_KEY;
-  if (!pixKey) {
+  if (method === 'PIX' && !pixKey) {
     throw new Error('Pagamento via PIX ainda não configurado. Fale com a academia.');
   }
 
@@ -32,22 +35,38 @@ export async function processCheckoutInitiation(userId: string, courseId: string
     throw new Error('Você já possui acesso a este curso');
   }
 
-  // Referência curta que vai no PIX e identifica o pagamento no extrato
-  const stoneTransactionId = `C89${crypto.randomBytes(6).toString('hex').toUpperCase()}`;
+  // Se o aluno clicar de novo, reaproveita a compra pendente em vez de criar outra no painel
+  const purchase =
+    (await prisma.purchase.findFirst({
+      where: { userId, courseId: course.id, paymentMethod: method, status: 'PENDING', amount: course.price },
+      orderBy: { createdAt: 'desc' },
+    })) ??
+    (await prisma.purchase.create({
+      data: {
+        userId,
+        courseId: course.id,
+        amount: course.price,
+        paymentMethod: method,
+        status: 'PENDING',
+        // Referência curta que vai no PIX (ou na mensagem do cartão) e identifica o pagamento
+        stoneTransactionId: `C89${crypto.randomBytes(6).toString('hex').toUpperCase()}`,
+      },
+    }));
+  const stoneTransactionId = purchase.stoneTransactionId!;
 
-  const purchase = await prisma.purchase.create({
-    data: {
-      userId,
-      courseId: course.id,
-      amount: course.price,
-      paymentMethod: 'PIX',
-      status: 'PENDING',
+  if (method === 'CREDIT_CARD') {
+    return {
+      purchaseId: purchase.id,
       stoneTransactionId,
-    },
-  });
+      amount: course.price,
+      paymentMethod: purchase.paymentMethod,
+      status: purchase.status,
+      message: 'Compra registrada. Peça o link de pagamento da Stone pelo WhatsApp da academia.',
+    };
+  }
 
   const pixCode = buildPixCode({
-    key: pixKey,
+    key: pixKey!,
     merchantName: process.env.PIX_MERCHANT_NAME || 'CLUBE 89',
     merchantCity: process.env.PIX_MERCHANT_CITY || 'PORTEIRAO',
     amount: course.price,

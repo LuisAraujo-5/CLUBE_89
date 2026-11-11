@@ -57,20 +57,29 @@ export const TermsPage: React.FC = () => (
       </li>
     </ol>
 
-    <h2>4. Compra e pagamento via PIX</h2>
+    <h2>4. Compra e pagamento</h2>
     <ol>
-      <li>O preço de cada curso aparece na vitrine antes da compra, em reais, com os impostos incluídos.</li>
       <li>
-        O pagamento é feito por PIX, pelo código Copia e Cola gerado no momento da compra. O pagamento acontece no app do seu banco; não
-        recebemos nem guardamos dados bancários ou de cartão.
+        O preço de cada curso aparece na vitrine antes da compra, em reais, com os impostos incluídos. O preço é o mesmo no PIX e no
+        cartão.
       </li>
       <li>
-        A compra fica "pendente" até confirmarmos o recebimento do PIX. A confirmação é feita pela nossa equipe e costuma acontecer em até{' '}
+        <strong>PIX:</strong> o pagamento é feito pelo código Copia e Cola gerado no momento da compra, no app do seu banco.
+      </li>
+      <li>
+        <strong>Cartão de crédito:</strong> ao escolher cartão, você pede pelo nosso WhatsApp um link de pagamento da Stone, nossa
+        operadora de cartões, e paga nesse link. O parcelamento disponível é o que aparece no link.
+      </li>
+      <li>
+        Os dados do seu cartão são digitados apenas no ambiente da Stone. Não recebemos nem guardamos dados bancários ou de cartão.
+      </li>
+      <li>
+        A compra fica "pendente" até confirmarmos o pagamento. A confirmação é feita pela nossa equipe e costuma acontecer em até{' '}
         <Info value={company.pixConfirmationTime} />. Depois de confirmada, o curso aparece em "Meus Cursos".
       </li>
       <li>
-        Se o valor pago for diferente do preço, ou o PIX não for identificado, entraremos em contato pelo seu e-mail ou WhatsApp antes de
-        liberar ou cancelar a compra.
+        Se o valor pago for diferente do preço, ou o pagamento não for identificado, entraremos em contato pelo seu e-mail ou WhatsApp
+        antes de liberar ou cancelar a compra.
       </li>
     </ol>
 
@@ -96,7 +105,8 @@ export const TermsPage: React.FC = () => (
     <p>
       Você pode desistir da compra em até 7 dias contados da liberação do acesso, sem precisar explicar o motivo, como garante o art. 49
       do Código de Defesa do Consumidor. Basta pedir pelo <Contact />. Devolvemos o
-      valor integral pelo mesmo PIX de origem em até <Info value={company.refundTime} />, e o acesso ao curso é removido.
+      valor integral pelo mesmo meio de pagamento em até <Info value={company.refundTime} />: no PIX, para a conta de origem; no
+      cartão, por estorno na fatura, cujo prazo para aparecer depende do banco emissor. O acesso ao curso é removido.
     </p>
 
     <h2>7. Saúde e responsabilidade nos treinos</h2>
@@ -193,12 +203,19 @@ export const PrivacyPage: React.FC = () => (
         </tr>
         <tr>
           <td>Compras: curso, valor, data, forma e situação do pagamento</td>
-          <td>Liberar o curso, conferir o PIX, emitir comprovantes, cumprir obrigações fiscais</td>
+          <td>Liberar o curso, conferir o pagamento, emitir comprovantes, cumprir obrigações fiscais</td>
           <td>Execução de contrato e obrigação legal</td>
         </tr>
         <tr>
           <td>Nome e CPF/CNPJ de quem pagou o PIX, que aparecem no extrato do nosso banco</td>
           <td>Confirmar que o pagamento é seu</td>
+          <td>Execução de contrato</td>
+        </tr>
+        <tr>
+          <td>
+            No cartão: seu número de WhatsApp e a confirmação da Stone (nome do titular, valor, parcelas e os últimos dígitos do cartão)
+          </td>
+          <td>Enviar o link de pagamento e confirmar que o pagamento é seu</td>
           <td>Execução de contrato</td>
         </tr>
         <tr>
@@ -247,7 +264,8 @@ export const PrivacyPage: React.FC = () => (
         .
       </li>
       <li>
-        <strong>Nosso banco</strong>, que processa o PIX recebido.
+        <strong>Nosso banco</strong>, que processa o PIX recebido, e a <strong>Stone</strong>, que processa os pagamentos com cartão
+        pelo link de pagamento, conforme a política de privacidade dela.
       </li>
       <li>
         <strong>Autoridades</strong>, quando houver ordem judicial ou obrigação legal.
