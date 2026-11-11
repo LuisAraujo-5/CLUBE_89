@@ -1,34 +1,49 @@
+import desafio30Img from '../../assets/eventos/desafio30.jpg';
+import dancaImg from '../../assets/eventos/danca.jpg';
+import maesImg from '../../assets/eventos/maes.jpg';
+import muaythaiImg from '../../assets/eventos/muaythai.jpg';
+import masculinoImg from '../../assets/eventos/masculino.jpg';
+
 // Conteúdo tirado do Instagram da academia (@clubee89). Para atualizar, edite só este arquivo.
 export const INSTAGRAM_URL = 'https://www.instagram.com/clubee89/';
 
 export interface Modality {
   name: string;
   text: string;
+  /** Horário fixo da aula, mostrado em destaque */
   detail?: string;
+  /** Para quem a aula é indicada */
+  audience: string;
 }
 
 export const MODALITIES: Modality[] = [
   {
     name: 'Musculação com treino personalizado',
-    text: 'Treino montado para o seu objetivo e acompanhado de perto pela equipe, com atendimento em horário fixo. Execução bem feita, constância e mudança de hábitos: é assim que os alunos chegam aos resultados que aparecem no nosso Instagram. A estrutura não para de crescer, e o remo foi o equipamento mais recente a chegar.',
+    text: 'Treino montado para o seu objetivo e acompanhado de perto pela equipe. Execução bem feita e constância: é assim que os alunos chegam aos resultados que aparecem no nosso Instagram.',
+    detail: '6h às 10h e 15h às 20h30',
+    audience: 'Do iniciante ao avançado',
   },
   {
     name: 'Dança',
-    text: 'Você não precisa saber dançar para começar, só precisa vir. É uma aula para todas as idades, com coreografia guiada pela professora, música alta e muita risada. Ela ajuda a liberar o estresse, gastar energia e aumentar a autoestima.',
+    text: 'Coreografia guiada pela professora, música alta e muita risada. Libera o estresse, gasta energia e aumenta a autoestima.',
     detail: 'Terças, 7h',
+    audience: 'Todas as idades, sem experiência',
   },
   {
     name: 'Muay Thai',
-    text: 'Técnica, defesa pessoal e condicionamento físico no mesmo treino, para quem sempre quis aprender uma arte marcial. A equipe começou há pouco tempo e já subiu no ringue num campeonato estadual de boxe, sem nenhuma derrota.',
+    text: 'Técnica, defesa pessoal e condicionamento no mesmo treino. A equipe já subiu no ringue num estadual de boxe, sem nenhuma derrota.',
     detail: 'A partir das 18h',
+    audience: 'Quem quer aprender a lutar',
   },
   {
     name: 'Cross Training',
-    text: 'Circuitos rápidos e intensos que trabalham força, fôlego e resistência no mesmo treino. Cada aula é diferente da anterior, então a rotina nunca cansa. Você sai suado, desafiado e com aquela sensação de dever cumprido. Vem descobrir do que o seu corpo é capaz.',
+    text: 'Circuitos rápidos que trabalham força, fôlego e resistência. Cada aula é diferente da anterior, então a rotina nunca cansa.',
+    audience: 'Quem gosta de intensidade',
   },
   {
     name: 'Spinning',
-    text: 'Música alta e a turma pedalando junto, no embalo de cada batida. O spinning queima muitas calorias, fortalece pernas e glúteos e melhora o condicionamento sem impacto nas articulações. Você controla a carga da bike e pedala no seu ritmo, seja iniciante ou experiente.',
+    text: 'A turma pedalando junto no embalo da música. Queima calorias e fortalece pernas e glúteos sem impacto nas articulações.',
+    audience: 'Iniciante ou experiente, no seu ritmo',
   },
 ];
 
@@ -37,6 +52,10 @@ export interface ClubEvent {
   text: string;
   url: string;
   highlight?: string;
+  /** Foto do evento (pasta assets/eventos) */
+  image?: string;
+  /** Ajuste do recorte da foto, para não cortar os rostos */
+  imagePosition?: string;
 }
 
 export const PAST_EVENTS: ClubEvent[] = [
@@ -51,26 +70,33 @@ export const PAST_EVENTS: ClubEvent[] = [
     text: 'Um mês de disciplina e constância para tirar cada participante da zona de conforto. Teve bate-papo sobre mudança de hábitos alimentares e um aulão de encerramento na Arena Pátio do Posto, com o apoio de mais de 25 comércios de Porteirão.',
     highlight: 'Mais de R$ 2 mil em prêmios',
     url: 'https://www.instagram.com/clubee89/p/Db0jm8zEbU0/',
+    image: desafio30Img,
+    imagePosition: 'center 85%',
   },
   {
     title: 'Desafio 30 dias de Dança',
     text: 'Um mês inteiro de aulas de dança em que as alunas trocaram a rotina por música, coreografia e movimento. O desafio terminou com chave de ouro, com muita alegria, risada e conexão, e uma homenagem especial à Dançarina 01 da turma.',
     url: 'https://www.instagram.com/clubee89/p/DdM7fLRFPMf/',
+    image: dancaImg,
   },
   {
     title: 'Aulão de Dia das Mães',
     text: 'Uma aula ao ar livre, na areia da Arena Pátio do Posto, para lembrar que mulher nenhuma nasceu só para cuidar dos outros: também nasceu para se cuidar, se divertir e viver. O convite foi para todas, mães, madrinhas e mães das amigas. Teve dança, pulos, muito suor e risada, e a quadra virou um encontro de alegria.',
     url: 'https://www.instagram.com/clubee89/reel/DYH29ADug52/',
+    image: maesImg,
   },
   {
     title: 'Muay Thai no ringue',
     text: 'Pouco tempo depois de começar o Muay Thai, a equipe do CLUBE 89 já estava no ringue, lutando boxe no campeonato estadual Construindo Campeões. Tudo saiu como foi treinado: nenhuma derrota e muita experiência para a próxima disputa, que já está marcada. Aqui a gente ensina o que vive, com prática e verdade.',
     url: 'https://www.instagram.com/clubee89/reel/DXCgTA5Dje1/',
+    image: muaythaiImg,
   },
   {
     title: 'Desafio Masculino',
     text: 'Desafio só para os homens da academia, já com duas edições. As provas testam força, resistência e persistência, num clima de competição que puxa cada participante a ir além do próprio limite, sempre com espírito de equipe.',
     url: 'https://www.instagram.com/clubee89/p/DRFYcTakRKa/',
+    image: masculinoImg,
+    imagePosition: 'center 80%',
   },
   {
     title: 'Corre89',
